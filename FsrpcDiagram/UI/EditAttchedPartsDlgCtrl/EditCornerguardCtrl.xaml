@@ -1,0 +1,75 @@
+﻿<UserControl 
+    x:Class="FsrpcDiagram.UI.EditAttchedPartsDlgCtrl.EditCornerguardCtrl"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+    xmlns:local="clr-namespace:FsrpcDiagram.UI.EditAttchedPartsDlgCtrl"
+    mc:Ignorable="d" 
+    d:DesignHeight="450"
+    xmlns:vm="clr-namespace:FsrpcDiagram.UI.ViewModel"
+    xmlns:col="clr-namespace:System.Collections;assembly=mscorlib"
+    xmlns:prop="clr-namespace:FsrpcDiagram.Properties" 
+    xmlns:validation="clr-namespace:FsrpcDiagram.UI.Validation"
+    Validation.Error="UserControl_Error">
+    <UserControl.DataContext>
+        <vm:EditCornerguardViewModel/>
+    </UserControl.DataContext>
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="../Assets/StyleDictionary.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition  Height="Auto"/>
+            <RowDefinition  Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0" Orientation="Vertical">
+                <StackPanel Style="{StaticResource stackParameter}">
+                    <Label Content="コンクリート下端から" Style="{StaticResource labelParameter}" Width="120"/>
+                    <TextBox 
+                        Name="textVerPos"
+                        Style="{StaticResource textNumericStyle}" Width="70"
+                        Validation.Error="UserControl_Error">
+                        <TextBox.Text>
+                            <Binding 
+                                Path="VerPos"
+                                Mode="TwoWay"
+                                UpdateSourceTrigger="PropertyChanged"
+                                ValidatesOnDataErrors="True"
+                                ValidatesOnNotifyDataErrors="True"
+                                NotifyOnValidationError="True">
+                                <Binding.ValidationRules>
+                                    <validation:DoubleBiggerThanOrEqualZeroValidationRule ValidationStep="RawProposedValue"/>
+                                </Binding.ValidationRules>
+                            </Binding>
+                        </TextBox.Text>
+                    </TextBox>
+                    <Label Content="mm"/>
+                </StackPanel>
+
+            </StackPanel>
+            <Grid Grid.Column="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <Image Name="imageSide" Grid.Row="0" Width="161" Height="227" Stretch="Uniform"/>
+                <Label Content="立面図" Grid.Row="1" HorizontalAlignment="Center"/>
+            </Grid>
+        </Grid>
+        <DockPanel Grid.Row="1" Margin="10,10,10,10" VerticalAlignment="Bottom">
+            <DockPanel HorizontalAlignment="Right">
+                <Button Name="btnApply" Content="適用" Click="BtnApply_Click"  Style="{StaticResource buttonCommon}"/>
+            </DockPanel>
+        </DockPanel>
+    </Grid>
+</UserControl>

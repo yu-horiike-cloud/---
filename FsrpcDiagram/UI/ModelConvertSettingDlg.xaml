@@ -1,0 +1,301 @@
+﻿<Window 
+    x:Class="FsrpcDiagram.UI.ModelConvertSettingDlg"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+    xmlns:local="clr-namespace:FsrpcDiagram.UI"
+    mc:Ignorable="d" 
+    xmlns:vm="clr-namespace:FsrpcDiagram.UI.ViewModel"
+    xmlns:validation="clr-namespace:FsrpcDiagram.UI.Validation"
+    d:DesignHeight="700" d:DesignWidth="600" Height="600" Width="600" 
+    Title="柱脚高さ確認の設定"
+    Validation.Error="Window_Error"
+    Loaded="Window_Loaded" MinHeight="500" MinWidth="500">
+    <Window.DataContext>
+        <vm:ProjectSettingModel/>
+    </Window.DataContext>
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Assets/StyleDictionary.xaml"/>             
+       
+            </ResourceDictionary.MergedDictionaries>
+            
+            <Style x:Key="gridTextTopBandPlateHeight" TargetType="TextBox" BasedOn="{StaticResource textNumericInGridStyle}">
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding Path=IsTopBandPlateHeightSameToDefault}" Value="False">                            
+                        <Setter Property="Background" Value="Aqua"/>
+                    </DataTrigger>
+                    <Trigger Property="Validation.HasError" Value="True">
+                        <Setter Property="Background" Value="#FFF7AFAF"/>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+
+            <Style x:Key="gridTextBottomBandPlateHeight" TargetType="TextBox" BasedOn="{StaticResource textNumericInGridStyle}">
+                <Style.Triggers>             
+                    <DataTrigger Binding="{Binding Path=IsBottomBandPlateHeightSameToDefault}" Value="False">
+                        <Setter Property="Background" Value="Aqua"/>
+                    </DataTrigger>
+                    <Trigger Property="Validation.HasError" Value="True">
+                        <Setter Property="Background" Value="#FFF7AFAF"/>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+
+            <Style x:Key="gridTextSpaceHeight" TargetType="TextBox" BasedOn="{StaticResource textNumericInGridStyle}">
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding Path=IsSpaceHeightSameToDefault}" Value="False">
+                        <Setter Property="Background" Value="Aqua"/>
+                    </DataTrigger>
+                    <Trigger Property="Validation.HasError" Value="True">
+                        <Setter Property="Background" Value="#FFF7AFAF"/>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+
+
+            <Style x:Key="gridTextSlabClearance" TargetType="TextBox" BasedOn="{StaticResource textNumericInGridStyle}">
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding Path=IsSlabClearanceSameToDefault}" Value="False">
+                        <Setter Property="Background" Value="Aqua"/>
+                    </DataTrigger>
+                    <Trigger Property="Validation.HasError" Value="True">
+                        <Setter Property="Background" Value="#FFF7AFAF"/>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+
+        </ResourceDictionary>
+    </Window.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid Grid.Row="0" Margin="10,10,10,0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <GroupBox Grid.Row="0" Margin="0,0,10,0" Header="プロジェクトデフォルト">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <StackPanel Grid.Row="0" Style="{StaticResource stackParameter}">
+                    <Label Content="上部バンドプレート高さ" Style="{StaticResource labelParameter}" Width="220"/>
+                    <TextBox
+                        Name="textTopBandPlateHeight"
+                        Style="{StaticResource textNumericStyle}" 
+                        Validation.Error="Window_Error">
+                        <TextBox.Text>
+                            <Binding 
+                                Path="CommonSetting.TopBandPlateHeightDefault"
+                                UpdateSourceTrigger="PropertyChanged"
+                                ValidatesOnDataErrors="True"
+                                ValidatesOnNotifyDataErrors="True"
+                                NotifyOnValidationError="True">
+                                <Binding.ValidationRules>
+                                    <validation:DoubleBiggerThanOrEqualZeroValidationRule ValidationStep="RawProposedValue"/>
+                                </Binding.ValidationRules>
+                            </Binding>
+                        </TextBox.Text>
+                    </TextBox>
+                    <Label Content="mm"/>
+                </StackPanel>
+
+                    <StackPanel Grid.Row="1" Style="{StaticResource stackParameter}">
+                        <Label Content="下部バンドプレート高さ" Style="{StaticResource labelParameter}" Width="220"/>
+                        <TextBox
+                            Name="textBottomBandPlateHeight"
+                            Style="{StaticResource textNumericStyle}" 
+                            Validation.Error="Window_Error">
+                            <TextBox.Text>
+                                <Binding 
+                                    Path="CommonSetting.BottomBandPlateHeightDefault"
+                                    UpdateSourceTrigger="PropertyChanged"
+                                    ValidatesOnDataErrors="True"
+                                    ValidatesOnNotifyDataErrors="True"
+                                    NotifyOnValidationError="True">
+                                    <Binding.ValidationRules>
+                                        <validation:DoubleBiggerThanOrEqualZeroValidationRule ValidationStep="RawProposedValue"/>
+                                    </Binding.ValidationRules>
+                                </Binding>
+                            </TextBox.Text>
+                        </TextBox>
+                        <Label Content="mm"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="2" Style="{StaticResource stackParameter}" >
+                        <Label Content="構造柱上端-バンドプレート下端の逃げ高さ" Style="{StaticResource labelParameter}" Width="220"/>
+                        <TextBox
+                            Name="textSpaceHeight"
+                            Style="{StaticResource textNumericStyle}" 
+                            Validation.Error="Window_Error">
+                            <TextBox.Text>
+                                <Binding 
+                                    Path="CommonSetting.SpaceHeightDefault"
+                                    UpdateSourceTrigger="PropertyChanged"
+                                    ValidatesOnDataErrors="True"
+                                    ValidatesOnNotifyDataErrors="True"
+                                    NotifyOnValidationError="True">
+                                    <Binding.ValidationRules>
+                                        <validation:DoubleBiggerThanOrEqualZeroValidationRule ValidationStep="RawProposedValue"/>
+                                    </Binding.ValidationRules>
+                                </Binding>
+                            </TextBox.Text>
+                        </TextBox>
+                        <Label Content="mm"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="3" Style="{StaticResource stackParameter}" >
+                        <Label Content="床クリアランス" Style="{StaticResource labelParameter}" Width="220"/>
+                        <TextBox
+                            Name="textSlabClearance"
+                            Style="{StaticResource textNumericStyle}" 
+                            Validation.Error="Window_Error">
+                            <TextBox.Text>
+                                <Binding 
+                                    Path="CommonSetting.SlabClearanceDefault"
+                                    UpdateSourceTrigger="PropertyChanged"
+                                    ValidatesOnDataErrors="True"
+                                    ValidatesOnNotifyDataErrors="True"
+                                    NotifyOnValidationError="True">
+                                    <Binding.ValidationRules>
+                                        <validation:DoubleBiggerThanOrEqualZeroValidationRule ValidationStep="RawProposedValue"/>
+                                    </Binding.ValidationRules>
+                                </Binding>
+                            </TextBox.Text>
+                        </TextBox>
+                        <Label Content="mm"/>
+                    </StackPanel>
+                    <StackPanel Grid.Row="4">
+                        <Button Content="すべての符号に適用" Name="btnApplyDefault" Style="{StaticResource buttonCommon}" HorizontalAlignment="Right" Width="160" Click="BtnApplyDefault_Click"/>
+                    </StackPanel>
+                </Grid>
+            </GroupBox>
+            <DataGrid 
+                Grid.Row="1"
+                Name="gridMarkPlateHeight"
+                ItemsSource="{Binding Path=MarkSettingList}"
+                Style="{StaticResource dataGridMark}">
+                <DataGrid.Columns>
+                    <DataGridTemplateColumn Header="符号">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding Path=Mark, UpdateSourceTrigger=PropertyChanged}" IsEnabled="False" Background="LightGray"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    
+                    <DataGridTemplateColumn Header="上部バンドプレート高さ">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBox 
+                                    Style="{StaticResource gridTextTopBandPlateHeight}"
+                                    Validation.Error="Window_Error">
+                                    <TextBox.Text>
+                                        <Binding 
+                                            Path="TopBandPlateHeight"
+                                            UpdateSourceTrigger="PropertyChanged"
+                                            ValidatesOnDataErrors="True"
+                                            ValidatesOnNotifyDataErrors="True"
+                                            NotifyOnValidationError="True">
+                                            <Binding.ValidationRules>
+                                                <validation:DoubleBiggerThanOrEqualZeroValidationRule ValidationStep="RawProposedValue"/>
+                                            </Binding.ValidationRules>
+                                        </Binding>
+                                    </TextBox.Text>
+                                </TextBox>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+
+                    <DataGridTemplateColumn Header="下部バンドプレート高さ">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBox 
+                                    Style="{StaticResource gridTextBottomBandPlateHeight}"
+                                    Validation.Error="Window_Error">
+                                    <TextBox.Text>
+                                        <Binding 
+                                            Path="BottomBandPlateHeight"
+                                            UpdateSourceTrigger="PropertyChanged"
+                                            ValidatesOnDataErrors="True"
+                                            ValidatesOnNotifyDataErrors="True"
+                                            NotifyOnValidationError="True">
+                                            <Binding.ValidationRules>
+                                                <validation:DoubleBiggerThanOrEqualZeroValidationRule ValidationStep="RawProposedValue"/>
+                                            </Binding.ValidationRules>
+                                        </Binding>
+                                    </TextBox.Text>
+                                </TextBox>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+
+                    <DataGridTemplateColumn Header="逃げ高さ">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBox 
+                                    Style="{StaticResource gridTextSpaceHeight}"
+                                    Validation.Error="Window_Error">
+                                    <TextBox.Text>
+                                        <Binding 
+                                            Path="SpaceHeight"
+                                            UpdateSourceTrigger="PropertyChanged"
+                                            ValidatesOnDataErrors="True"
+                                            ValidatesOnNotifyDataErrors="True"
+                                            NotifyOnValidationError="True">
+                                            <Binding.ValidationRules>
+                                                <validation:DoubleBiggerThanOrEqualZeroValidationRule ValidationStep="RawProposedValue"/>
+                                            </Binding.ValidationRules>
+                                        </Binding>
+                                    </TextBox.Text>
+                                </TextBox>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    
+                    <DataGridTemplateColumn Header="床クリアランス">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBox 
+                                    Style="{StaticResource gridTextSlabClearance}"
+                                    Validation.Error="Window_Error">
+                                    <TextBox.Text>
+                                        <Binding 
+                                            Path="SlabClearance"
+                                            UpdateSourceTrigger="PropertyChanged"
+                                            ValidatesOnDataErrors="True"
+                                            ValidatesOnNotifyDataErrors="True"
+                                            NotifyOnValidationError="True">
+                                            <Binding.ValidationRules>
+                                                <validation:DoubleBiggerThanOrEqualZeroValidationRule ValidationStep="RawProposedValue"/>
+                                            </Binding.ValidationRules>
+                                        </Binding>
+                                    </TextBox.Text>
+                                </TextBox>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+
+                </DataGrid.Columns>
+
+            </DataGrid>
+        </Grid>
+        <DockPanel Grid.Row="1" Margin="10,10,10,10" VerticalAlignment="Bottom">
+            <DockPanel HorizontalAlignment="Right">
+                <Button Name="btnOk" Content="OK" Style="{StaticResource buttonCommon}" Click="BtnOk_Click"/>
+                <Button Name="btnCancel" Content="キャンセル" Style="{StaticResource buttonCommon}" Click="BtnCancel_Click"/>
+            </DockPanel>
+        </DockPanel>
+    </Grid>
+</Window>

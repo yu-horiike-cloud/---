@@ -1,0 +1,255 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="LABEL_CANCEL" xml:space="preserve">
+    <value>キャンセル</value>
+  </data>
+  <data name="LABEL_WINDOW_TITLE" xml:space="preserve">
+    <value>進捗</value>
+  </data>
+  <data name="STATUS_CANCELING" xml:space="preserve">
+    <value>キャンセル中・・・</value>
+  </data>
+  <data name="STATUS_COLUMNREBAR_MAIN" xml:space="preserve">
+    <value>主筋計画図作成中・・・</value>
+  </data>
+  <data name="STATUS_COLUMNREBAR_SUB_GROUPING" xml:space="preserve">
+    <value>グルーピング中・・・</value>
+  </data>
+  <data name="STATUS_COLUMNREBAR_SUB_SETTING" xml:space="preserve">
+    <value>設定情報取得中・・・</value>
+  </data>
+  <data name="STATUS_COLUMNREBAR_SUB_SHEET" xml:space="preserve">
+    <value>{0}/{1}シート作成中・・・</value>
+  </data>
+  <data name="STATUS_COLUMNREBAR_SUB_VIEW" xml:space="preserve">
+    <value>{0}/{1}ビュー作成中・・・</value>
+  </data>
+  <data name="STATUS_DEGITALCHECK_MAIN" xml:space="preserve">
+    <value>デジタルチェックを実行中・・・</value>
+  </data>
+  <data name="STATUS_DEGITALCHECK_SUB_COMPARE" xml:space="preserve">
+    <value>{0}/{1}パラメータをチェック中・・・</value>
+  </data>
+  <data name="STATUS_DEGITALCHECK_SUB_OUTPUT" xml:space="preserve">
+    <value>{0}/{1}結果をExcelファイルに書き出し中・・・</value>
+  </data>
+  <data name="STATUS_DEGITALCHECK_SUB_UPDATEVAL" xml:space="preserve">
+    <value>{0}/{1}チェック対象のパラメータを取得中・・・</value>
+  </data>
+  <data name="STATUS_ESTIMATIONMEMOEXPORT_MAIN" xml:space="preserve">
+    <value>部材図情報出力中・・・</value>
+  </data>
+  <data name="STATUS_ESTIMATIONMEMOEXPORT_SUB_EXPORTESTIMATIONMEMO" xml:space="preserve">
+    <value>{0}/{1}部材図情報出力中・・・</value>
+  </data>
+  <data name="STATUS_ESTIMATIONMEMOEXPORT_SUB_GETEXPORTDATA" xml:space="preserve">
+    <value>{0}/{1}部材図グループより部材図情報取得中・・・</value>
+  </data>
+  <data name="STATUS_FRAMINGELEVATION_MAIN" xml:space="preserve">
+    <value>軸組図作成中・・・</value>
+  </data>
+  <data name="STATUS_FRAMINGELEVATION_SUB_COLUMNDIMENSION" xml:space="preserve">
+    <value>{0}/{1}柱寸法作成中・・・</value>
+  </data>
+  <data name="STATUS_FRAMINGELEVATION_SUB_SETTING" xml:space="preserve">
+    <value>設定情報取得中・・・</value>
+  </data>
+  <data name="STATUS_FRAMINGELEVATION_SUB_SHEET" xml:space="preserve">
+    <value>{0}/{1}シート作成中・・・</value>
+  </data>
+  <data name="STATUS_FRAMINGELEVATION_SUB_VIEW" xml:space="preserve">
+    <value>{0}/{1}ビュー作成中・・・</value>
+  </data>
+  <data name="STATUS_JOINCHECK_MAIN" xml:space="preserve">
+    <value>柱脚高さ確認実施中・・・</value>
+  </data>
+  <data name="STATUS_JOINCHECK_SUB_CHECK" xml:space="preserve">
+    <value>{0}/{1}柱脚高さ確認中・・・</value>
+  </data>
+  <data name="STATUS_JOINCHECK_SUB_GETTARGETELEMENT" xml:space="preserve">
+    <value>{0}/{1}対象要素を取得中・・・</value>
+  </data>
+  <data name="STATUS_KEYPLAN_MAIN" xml:space="preserve">
+    <value>キープラン作成中・・・</value>
+  </data>
+  <data name="STATUS_KEYPLAN_SUB_DESIGNMODEL" xml:space="preserve">
+    <value>意匠データ取得中・・・</value>
+  </data>
+  <data name="STATUS_KEYPLAN_SUB_DIMENSION" xml:space="preserve">
+    <value>{0}/{1}通芯寸法作成中・・・</value>
+  </data>
+  <data name="STATUS_KEYPLAN_SUB_SETTING" xml:space="preserve">
+    <value>設定情報取得中・・・</value>
+  </data>
+  <data name="STATUS_KEYPLAN_SUB_SHEET" xml:space="preserve">
+    <value>{0}/{1}シート作成中・・・</value>
+  </data>
+  <data name="STATUS_KEYPLAN_SUB_VIEW" xml:space="preserve">
+    <value>{0}/{1}ビュー作成中・・・</value>
+  </data>
+  <data name="STATUS_MODELCONVERT_MAIN" xml:space="preserve">
+    <value>モデル変換中・・・</value>
+  </data>
+  <data name="STATUS_MODELCONVERT_SUB_BEAMTOPLEVEL" xml:space="preserve">
+    <value>{0}/{1}梁天端レベル作成中・・・</value>
+  </data>
+  <data name="STATUS_MODELCONVERT_SUB_PLACEDIAPHRAGM" xml:space="preserve">
+    <value>ダイヤフラム配置中・・・</value>
+  </data>
+  <data name="STATUS_PCCOLUMNPLANCREATE_MAIN" xml:space="preserve">
+    <value>部材図作成中・・・</value>
+  </data>
+  <data name="STATUS_PCCOLUMNPLANCREATE_SUB_CREATE" xml:space="preserve">
+    <value>{0}/{1}作成中・・・</value>
+  </data>
+  <data name="STATUS_PCCOLUMNPLANCREATE_SUB_TEMPLATE" xml:space="preserve">
+    <value>{0}/{1}テンプレート作成中・・・</value>
+  </data>
+  <data name="STATUS_PCCOLUMNPLANUPDATE_MAIN" xml:space="preserve">
+    <value>部材図更新中・・・</value>
+  </data>
+  <data name="STATUS_PCCOLUMNPLANUPDATE_SUB_REGROUPING" xml:space="preserve">
+    <value>グルーピング中・・・</value>
+  </data>
+  <data name="STATUS_PCCOLUMNPLANUPDATE_SUB_UPDATE" xml:space="preserve">
+    <value>{0}/{1}更新中・・・</value>
+  </data>
+  <data name="STATUS_PREPAREINADVANCE_MAIN" xml:space="preserve">
+    <value>事前準備中・・・</value>
+  </data>
+  <data name="STATUS_PREPAREINADVANCE_SUB_UPDATEVAL" xml:space="preserve">
+    <value>{0}/{1}対象構造柱属性を調整中・・・</value>
+  </data>
+  <data name="STATUS_WINDPROOF_MAIN" xml:space="preserve">
+    <value>耐風梁のインサートを自動配置実施中・・・</value>
+  </data>
+  <data name="STATUS_WINDPROOF_SUB_CHECK" xml:space="preserve">
+    <value>{0}/{1}耐風梁のインサート情報設定中・・・</value>
+  </data>
+  <data name="STATUS_WINDPROOF_SUB_CREATE" xml:space="preserve">
+    <value>{0}/{1}耐風梁のインサート自動配置中・・・</value>
+  </data>
+  <data name="STATUS_WINDPROOF_SUB_DELETE" xml:space="preserve">
+    <value>{0}/{1}自動配置した耐風梁のインサート削除中・・・</value>
+  </data>
+  <data name="STATUS_WINDPROOF_SUB_STORAGE" xml:space="preserve">
+    <value>{0}/{1}耐風梁のインサート情報格納中・・・</value>
+  </data>
+</root>

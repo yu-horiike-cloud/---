@@ -1,0 +1,123 @@
+﻿<Page 
+    x:Class="FsrpcDiagram.UI.ManagePcColumnPlanPane"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+    xmlns:local="clr-namespace:FsrpcDiagram.UI"
+    mc:Ignorable="d" 
+    xmlns:vm="clr-namespace:FsrpcDiagram.UI.ViewModel"
+
+    d:DesignHeight="450" d:DesignWidth="800">
+    <Page.DataContext>
+        <vm:ManagePcColumnPlanViewModel/>
+    </Page.DataContext>
+    <Page.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Assets/StyleDictionary.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Page.Resources>
+    <Grid Background="White">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <StackPanel Grid.Row="0" Orientation="Horizontal">
+            <Button Name="btnSetParts" Margin="5,5" Content="先付部品登録" Width="100" Click="BtnSetParts_Click"/>
+            <Button Name="btnEditParts" Margin="5,5" Content="先付部品編集" Width="100" Click="BtnEditParts_Click"/>
+            <Button Name="btnUpdate" Margin="5,5" Content="部材図作成・更新" Width="100" Click="BtnUpdate_Click"/>
+            <Button Name="btnHistory" Margin="5" Content="部材図履歴管理" Width="100" Click="BtnHistory_Click"
+                    IsEnabled="{Binding Path=IsManageHistoryEnabled, UpdateSourceTrigger=PropertyChanged}"/>
+        </StackPanel>
+        <Rectangle Grid.Row="1" HorizontalAlignment="Stretch" Margin="5,2,5,2" Fill="Gray" Height="1"/>
+        <StackPanel Grid.Row="2" Orientation="Horizontal">
+            <Button Name="btnSetWindproofParts" Margin="5,5" Content="耐風梁INS配置" Width="100" Click="BtnSetWindproofParts_Click"/>
+        </StackPanel>
+        <StackPanel Grid.Row="3">
+            <Button 
+                HorizontalAlignment="Right"
+                Name="btnPrint" Margin="5,5"
+                Content="シートを印刷" 
+                Width="100" 
+                Click="BtnPrint_Click" 
+                IsEnabled="{Binding Path=IsPrintEnabled, UpdateSourceTrigger=PropertyChanged}"/>
+        </StackPanel>
+        <Grid Grid.Row="4">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <DataGrid Grid.Column="0" ItemsSource="{Binding Path=PlanList}" Style="{StaticResource dataGridStyle}" >
+                <DataGrid.Columns>
+                    <DataGridTemplateColumn Width="60">
+                        <DataGridTemplateColumn.Header>
+                            <CheckBox Name="allCheck" Content="対象" Checked="AllCheck_Checked" Unchecked="AllCheck_Unchecked"/>
+                        </DataGridTemplateColumn.Header>
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <CheckBox 
+                                Name="eachCheck" 
+                                IsChecked="{Binding Path=IsSelected, UpdateSourceTrigger=PropertyChanged}"
+                                HorizontalAlignment="Center"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTemplateColumn Header="部材図">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding Path=DiagramId, UpdateSourceTrigger=PropertyChanged}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTemplateColumn Width="60">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Button Name="btnShow" Content="表示" Click="BtnShow_Click"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <!--DataGridTemplateColumn Width="100">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Button Name="btnInsertUpdate" Content="位置情報更新" Click="BtnInsertUpdate_Click" IsEnabled="False"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </-->
+                    <DataGridTemplateColumn Width="100">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Button Name="btnShowMember" Content="柱メンバ一覧" Click="BtnShowMember_Click"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+            <Grid Grid.Column="1" >
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <StackPanel Grid.Row="0" Orientation="Horizontal">
+                    <Label Content="選択中部材図："/>
+                    <Label Content="{Binding Path=CurrentSelect.DiagramId, UpdateSourceTrigger=PropertyChanged}"/>
+                </StackPanel>
+                <DataGrid x:Name="dg_GroupColumnList" Grid.Row="1" ColumnWidth="*" ItemsSource="{Binding Path=CurrentSelect.MemberList}" Style="{StaticResource dataGridStyle}" SelectionUnit="Cell" IsSynchronizedWithCurrentItem="True" SelectedCellsChanged="dg_GroupColumnList_SelectedCellsChanged" LayoutUpdated="dg_GroupColumnList_LayoutUpdated">
+                    <DataGrid.Columns>
+                        <DataGridTemplateColumn Header="柱部材名称" Width="100*">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding Path=PcName, UpdateSourceTrigger=PropertyChanged}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </Grid>
+    </Grid>
+</Page>

@@ -1,0 +1,1320 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ERRMSG_ATTACHEDPARTSEXCEL_SHEETNOTEXIST" xml:space="preserve">
+    <value>選択Excelファイルに「先付部品」シートが存在しません。
+Excelファイルを確認してください。</value>
+  </data>
+  <data name="ERRMSG_ATTACHEDPARTS_FAMILYFILENOTEXIST" xml:space="preserve">
+    <value>以下のファミリファイルが指定パスに存在しません。
+{0}</value>
+  </data>
+  <data name="ERRMSG_ATTRACHEDPARTS_EXCEL_MSG" xml:space="preserve">
+    <value>以下行の先付部品の情報が読み込めませんでした：</value>
+  </data>
+  <data name="ERRMSG_COLUMNMAINREBARPLANFAMILY_MISSING" xml:space="preserve">
+    <value>柱主筋計画図ファミリが存在しません。</value>
+  </data>
+  <data name="ERRMSG_COLUMNMAINREBARPLAN_SETTING" xml:space="preserve">
+    <value>柱主筋計画図の設定が正しく行われていません。
+設定画面から確認してください。</value>
+  </data>
+  <data name="ERRMSG_CURRENTDOC_ISFAMILY" xml:space="preserve">
+    <value>ファミリファイルがアクティブです。
+構造モデルをアクティブにして実行してください。</value>
+  </data>
+  <data name="ERRMSG_CURRENTDOC_NOTPARENT" xml:space="preserve">
+    <value>部材図用のRevitモデルがアクティブです。
+元の構造モデルをアクティブにして実行してください。</value>
+  </data>
+  <data name="ERRMSG_ELEVATIONFAMILY_MISSING" xml:space="preserve">
+    <value>軸組図ファミリが存在しません。</value>
+  </data>
+  <data name="ERRMSG_ELEVATION_SETTING" xml:space="preserve">
+    <value>軸組図の設定が正しく行われていません。
+設定画面から確認してください。</value>
+  </data>
+  <data name="ERRMSG_KEYPLANFAMILY_MISSING" xml:space="preserve">
+    <value>キープランファミリが存在しません。</value>
+  </data>
+  <data name="ERRMSG_KEYPLAN_SETTING" xml:space="preserve">
+    <value>キープランの設定が正しく行われていません。
+設定画面から確認してください。</value>
+  </data>
+  <data name="ERRMSG_LOADEXCEL_SHEETNOTEXIST" xml:space="preserve">
+    <value>選択Excelファイルに「符号」シートが存在しません。
+Excelファイルを確認してください。</value>
+  </data>
+  <data name="ERRMSG_MORETHAN_10" xml:space="preserve">
+    <value>
+他{0}項目</value>
+  </data>
+  <data name="ERRMSG_PCCOLUMNTEMP_NOTEXIST" xml:space="preserve">
+    <value>本プロジェクトの部材図用テンプレートファイルが存在しません。
+確認してください。</value>
+  </data>
+  <data name="ERRMSG_PROJECTSETTING_EXCEL_MSG" xml:space="preserve">
+    <value>以下の符号の情報が読み込めませんでした：</value>
+  </data>
+  <data name="ERRTOOLTIP_DOUBLEVAL_ANY" xml:space="preserve">
+    <value>実数で入力してください</value>
+  </data>
+  <data name="ERRTOOLTIP_DOUBLEVAL_BIGGERTHANOREQUALZERO" xml:space="preserve">
+    <value>0以上の実数で入力してください</value>
+  </data>
+  <data name="ERRTOOLTIP_DOUBLEVAL_BIGGERTHANZERO" xml:space="preserve">
+    <value>0より大きい実数で入力してください</value>
+  </data>
+  <data name="ERRTOOLTIP_INTVAL_ANY" xml:space="preserve">
+    <value>整数で入力してください</value>
+  </data>
+  <data name="ERRTOOLTIP_INTVAL_BIGGERTHANOREQUALZERO" xml:space="preserve">
+    <value>0以上の整数で入力してください</value>
+  </data>
+  <data name="ERRTOOLTIP_INTVAL_BIGGERTHANZERO" xml:space="preserve">
+    <value>0より大きい整数で入力してください</value>
+  </data>
+  <data name="ERRTOOLTIP_STRINGVAL_REQUIRED" xml:space="preserve">
+    <value>値を入力してください</value>
+  </data>
+  <data name="EXCEL_SHEET_ATTACHEDPARTS_NAME" xml:space="preserve">
+    <value>先付部品</value>
+  </data>
+  <data name="EXCEL_SHEET_NAME" xml:space="preserve">
+    <value>符号</value>
+  </data>
+  <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <data name="ICON_CMD_CONVERTMODEL_L" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\ICON_CMD_CONVERTMODEL_L.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="ICON_CMD_CONVERTMODEL_S" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\ICON_CMD_CONVERTMODEL_S.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="ICON_CMD_FRAMING_L" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\ICON_CMD_FRAMING_L.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="ICON_CMD_FRAMING_S" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\ICON_CMD_FRAMING_S.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="ICON_CMD_KEYPLAN_L" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\ICON_CMD_KEYPLAN_L.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="ICON_CMD_KEYPLAN_S" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\ICON_CMD_KEYPLAN_S.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="ICON_CMD_MANAGEPCPLAN_L" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\ICON_CMD_MANAGEPCPLAN_L.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="ICON_CMD_MANAGEPCPLAN_S" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\ICON_CMD_MANAGEPCPLAN_S.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="ICON_CMD_PROJECTSETTING_L" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\ICON_CMD_PROJECTSETTING_L.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="ICON_CMD_PROJECTSETTING_S" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\ICON_CMD_PROJECTSETTING_S.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="ICON_CMD_REBAR_L" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\ICON_CMD_REBAR_L.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="ICON_CMD_REBAR_S" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\ICON_CMD_REBAR_S.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="ICON_CMD_SETTING_L" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\ICON_CMD_SETTING_L.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="ICON_CMD_SETTING_S" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\ICON_CMD_SETTING_S.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="insert_topbottom_four" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\UI\Assets\insert_topbottom_four.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="insert_topbottom_none" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\UI\Assets\insert_topbottom_none.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="insert_topbottom_one" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\UI\Assets\insert_topbottom_one.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="insert_topbottom_twohori" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\UI\Assets\insert_topbottom_twohori.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="insert_topbottom_twover" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\UI\Assets\insert_topbottom_twover.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="LABEL_CMD_ATTACHEDPARTSSETTING" xml:space="preserve">
+    <value>先付部品設定</value>
+  </data>
+  <data name="LABEL_CMD_COLUMNKEYPLAN" xml:space="preserve">
+    <value>柱KEYプラン作成</value>
+  </data>
+  <data name="LABEL_CMD_COLUMNMAINREBARPLAN" xml:space="preserve">
+    <value>柱主筋計画図作成</value>
+  </data>
+  <data name="LABEL_CMD_CONVERTMODEL" xml:space="preserve">
+    <value>モデル変換</value>
+  </data>
+  <data name="LABEL_CMD_FRAMINGELEVATIONVIEW" xml:space="preserve">
+    <value>軸組図作成</value>
+  </data>
+  <data name="LABEL_CMD_LOADBARINFO" xml:space="preserve">
+    <value>配筋情報読み込み</value>
+  </data>
+  <data name="LABEL_CMD_MANAGEPCCOLUMNPLAN" xml:space="preserve">
+    <value>PC柱部材図管理</value>
+  </data>
+  <data name="LABEL_CMD_PCCOLUMNPLAN" xml:space="preserve">
+    <value>PC柱部材図作成</value>
+  </data>
+  <data name="LABEL_CMD_PROJECTSETTING" xml:space="preserve">
+    <value>プロジェクト設定</value>
+  </data>
+  <data name="LABEL_CMD_SETTINGDLG" xml:space="preserve">
+    <value>設定</value>
+  </data>
+  <data name="LABEL_MANAGEPCCOLUMN_PANE" xml:space="preserve">
+    <value>PC柱部材図管理</value>
+  </data>
+  <data name="LABEL_RIBBON_PANELNAME" xml:space="preserve">
+    <value>FSRPC図面作成</value>
+  </data>
+  <data name="LABEL_RIBBON_TABNAME" xml:space="preserve">
+    <value>FSRPC図面作成</value>
+  </data>
+  <data name="LABEL_SELECTDESIGNMODEL_FILTER" xml:space="preserve">
+    <value>意匠モデル(*.rvt)|*.rvt</value>
+  </data>
+  <data name="LABEL_SELECTDESIGNMODEL_TITLE" xml:space="preserve">
+    <value>コーナーガード情報を取得する意匠モデルを選択してください</value>
+  </data>
+  <data name="LABEL_SELECTEXCEL_MARK_FILTER" xml:space="preserve">
+    <value>符号ファイル(*.xlsx)|*.xlsx</value>
+  </data>
+  <data name="MSG_CONVERT_FINISH" xml:space="preserve">
+    <value>モデル変換が正常に終了しました。</value>
+  </data>
+  <data name="MSG_FRAMINGELEVATION_FINISH" xml:space="preserve">
+    <value>軸組図作成が正常に終了しました。</value>
+  </data>
+  <data name="MSG_KEYPLAN_CONFIRM_ALTER_NOTUSE_MSG" xml:space="preserve">
+    <value>デフォルト値で作成する</value>
+  </data>
+  <data name="MSG_KEYPLAN_CONFIRM_ALTER_USE_MSG" xml:space="preserve">
+    <value>意匠モデルから取得する</value>
+  </data>
+  <data name="MSG_KEYPLAN_CONFIRM_TITLE_USE_DESIGNMODEL" xml:space="preserve">
+    <value>意匠モデル使用確認</value>
+  </data>
+  <data name="MSG_KEYPLAN_CONFIRM_USE_DESIGNMODEL" xml:space="preserve">
+    <value>意匠モデルからコーナーガード情報を取得しますか？</value>
+  </data>
+  <data name="MSG_KEYPLAN_FINISH" xml:space="preserve">
+    <value>キープランビュー作成が正常に終了しました。</value>
+  </data>
+  <data name="MSG_OPERATION_CANCELED" xml:space="preserve">
+    <value>処理がキャンセルされました。</value>
+  </data>
+  <data name="MSG_SETATTACHEDPARTS_FINISH" xml:space="preserve">
+    <value>先付部品登録処理が正常に終了しました。</value>
+  </data>
+  <data name="MSG_SETFUKSHI_FINISH" xml:space="preserve">
+    <value>フカシ設定が正常に終了しました。</value>
+  </data>
+  <data name="MSG_TITLE_CONFIRM" xml:space="preserve">
+    <value>確認</value>
+  </data>
+  <data name="MSG_TITLE_ERROR" xml:space="preserve">
+    <value>エラー</value>
+  </data>
+  <data name="MSG_TITLE_INFO" xml:space="preserve">
+    <value>情報</value>
+  </data>
+  <data name="NAME_ATTACHEDPARTSTYPE_CONDUCTOR" xml:space="preserve">
+    <value>避雷導体用電線</value>
+  </data>
+  <data name="NAME_ATTACHEDPARTSTYPE_CORNERGUARD" xml:space="preserve">
+    <value>コーナーガード</value>
+  </data>
+  <data name="NAME_ATTACHEDPARTSTYPE_INSERT" xml:space="preserve">
+    <value>インサート</value>
+  </data>
+  <data name="NAME_JOINTTYPE_NXTWO" xml:space="preserve">
+    <value>NXⅡ</value>
+  </data>
+  <data name="NAME_JOINTTYPE_SUPERUX" xml:space="preserve">
+    <value>スーパーUX</value>
+  </data>
+  <data name="NAME_JOINTTYPE_SUPERUXSA" xml:space="preserve">
+    <value>スーパーUX(SA級)</value>
+  </data>
+  <data name="NAME_VIEWPORT" xml:space="preserve">
+    <value>ビューポート</value>
+  </data>
+  <data name="NAME_VIEWPORT_TYPENAME_NONE" xml:space="preserve">
+    <value>非表示</value>
+  </data>
+  <data name="NAME_VIEWPORT_TYPENAME_TITLE" xml:space="preserve">
+    <value>タイトル</value>
+  </data>
+  <data name="PROMPT_SELECT_COLUMNS" xml:space="preserve">
+    <value>構造柱を選択してください</value>
+  </data>
+  <data name="STATUS_CONVERTING_COLUMN" xml:space="preserve">
+    <value>{0}/{1}柱変換中・・・</value>
+  </data>
+  <data name="STATUS_CREATING_BEAMTOPLEVEL" xml:space="preserve">
+    <value>{0}/{1}梁天端レベル作成中・・・</value>
+  </data>
+  <data name="STATUS_CREATING_FRAMING_VIEW" xml:space="preserve">
+    <value>{0}/{1}軸組図ビュー作成中・・・</value>
+  </data>
+  <data name="STATUS_CREATING_KEYPLAN_VIEW" xml:space="preserve">
+    <value>{0}/{1}キープランビュー作成中・・・</value>
+  </data>
+  <data name="STATUS_OPERATION_FINISH" xml:space="preserve">
+    <value>処理終了</value>
+  </data>
+  <data name="STATUS_PLACING_DIAPHRAM" xml:space="preserve">
+    <value>{0}/{1}ダイヤフラム配置中・・・</value>
+  </data>
+  <data name="STATUS_SETATTACHEDPARTS_CONSTMODEL" xml:space="preserve">
+    <value>構造モデルに先付部品設定中・・・</value>
+  </data>
+  <data name="STATUS_SETATTACHEDPARTS_TEMPMODEL" xml:space="preserve">
+    <value>部材図テンプレートモデルに先付部品設定中・・・</value>
+  </data>
+  <data name="STATUS_SETTING_FUKASHI" xml:space="preserve">
+    <value>{0}/{1}フカシ設定中・・・</value>
+  </data>
+  <data name="STR_FACETYPE_BOTTOM" xml:space="preserve">
+    <value>下面</value>
+  </data>
+  <data name="STR_FACETYPE_SIDE" xml:space="preserve">
+    <value>側面</value>
+  </data>
+  <data name="STR_FACETYPE_TOP" xml:space="preserve">
+    <value>上面</value>
+  </data>
+  <data name="STR_FAMILY_EXTENSION" xml:space="preserve">
+    <value>.rfa</value>
+  </data>
+  <data name="STR_INSERTPLACETYPE_FOUR" xml:space="preserve">
+    <value>上下左右に4つ</value>
+  </data>
+  <data name="STR_INSERTPLACETYPE_MULTI" xml:space="preserve">
+    <value>等間隔に複数</value>
+  </data>
+  <data name="STR_INSERTPLACETYPE_ONE" xml:space="preserve">
+    <value>単一</value>
+  </data>
+  <data name="STR_INSERTPLACETYPE_TWOHORI" xml:space="preserve">
+    <value>左右に2つ</value>
+  </data>
+  <data name="STR_INSERTPLACETYPE_TWOVER" xml:space="preserve">
+    <value>上下に2つ</value>
+  </data>
+  <data name="STR_INSERTSIDEHORITYPE_FROMCENTER" xml:space="preserve">
+    <value>中央から</value>
+  </data>
+  <data name="STR_INSERTSIDEHORITYPE_FROMLEFT" xml:space="preserve">
+    <value>左側から</value>
+  </data>
+  <data name="STR_INSERTSIDEHORITYPE_FROMRIGHT" xml:space="preserve">
+    <value>右側から</value>
+  </data>
+  <data name="STR_INSERTSIDEVERTYPE_FROMLOWER" xml:space="preserve">
+    <value>下階から</value>
+  </data>
+  <data name="STR_INSERTSIDEVERTYPE_FROMUPPER" xml:space="preserve">
+    <value>上階から</value>
+  </data>
+  <data name="STR_NO" xml:space="preserve">
+    <value>いいえ</value>
+  </data>
+  <data name="STR_YES" xml:space="preserve">
+    <value>はい</value>
+  </data>
+  <data name="TRANS_CHANGE_VIEWSECTIONBOX" xml:space="preserve">
+    <value>断面図ビュー範囲変更</value>
+  </data>
+  <data name="TRANS_COLUMNMAINREBARPLAN" xml:space="preserve">
+    <value>柱主筋計画図作成</value>
+  </data>
+  <data name="TRANS_COLUMN_KEYPLAN" xml:space="preserve">
+    <value>キープラン作成</value>
+  </data>
+  <data name="TRANS_CONVERT_MODEL" xml:space="preserve">
+    <value>モデル変換</value>
+  </data>
+  <data name="TRANS_COPY_VIEWTEMPLATE" xml:space="preserve">
+    <value>ビューテンプレートコピー</value>
+  </data>
+  <data name="TRANS_CREATE_BEAMTOPLEVEL" xml:space="preserve">
+    <value>梁天端レベル作成</value>
+  </data>
+  <data name="TRANS_CREATE_DIMENSION" xml:space="preserve">
+    <value>寸法作成</value>
+  </data>
+  <data name="TRANS_CREATE_TEMPPCCOLUMNPLAN" xml:space="preserve">
+    <value>PC部材図テンプレート作成</value>
+  </data>
+  <data name="TRANS_CREATE_VIEWFILTER" xml:space="preserve">
+    <value>ビューフィルタ作成</value>
+  </data>
+  <data name="TRANS_FIND_SCALE" xml:space="preserve">
+    <value>縮尺検索</value>
+  </data>
+  <data name="TRANS_FIND_VIEWDIVPOS" xml:space="preserve">
+    <value>ビュー分割位置検索</value>
+  </data>
+  <data name="TRANS_FRAMINGELEVATIONVVIEW" xml:space="preserve">
+    <value>軸組図作成</value>
+  </data>
+  <data name="TRANS_LOAD_FAMILY" xml:space="preserve">
+    <value>ファミリロード</value>
+  </data>
+  <data name="TRANS_LOAD_FAMILYSYMBOL" xml:space="preserve">
+    <value>ファミリシンボルロード</value>
+  </data>
+  <data name="TRANS_PLACE_TAG" xml:space="preserve">
+    <value>タグ配置</value>
+  </data>
+  <data name="TRANS_PLACE_VIEWPORT" xml:space="preserve">
+    <value>ビューポート配置</value>
+  </data>
+  <data name="TRANS_PROJECTSETTING" xml:space="preserve">
+    <value>プロジェクト設定</value>
+  </data>
+  <data name="TRANS_SET_ATTACHEDPARTS" xml:space="preserve">
+    <value>先付部品登録</value>
+  </data>
+  <data name="TRANS_SET_EXTENSIBLESTORAGE" xml:space="preserve">
+    <value>拡張ストレージ設定</value>
+  </data>
+  <data name="TRANS_SET_FUKASHI" xml:space="preserve">
+    <value>フカシ設定</value>
+  </data>
+  <data name="TRANS_SET_RCCOLUMN" xml:space="preserve">
+    <value>構造柱設定</value>
+  </data>
+  <data name="TRANS_SET_VIEWFILTER" xml:space="preserve">
+    <value>ビューフィルタ設定</value>
+  </data>
+  <data name="TRANS_SET_VIEWSCALE" xml:space="preserve">
+    <value>ビュー縮尺設定</value>
+  </data>
+  <data name="TRANS_SHAREDPARAM" xml:space="preserve">
+    <value>共有パラメータ設定</value>
+  </data>
+  <data name="insert_side_lowercenter" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\UI\Assets\insert_side_lowercenter.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="insert_side_lowerleft" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\UI\Assets\insert_side_lowerleft.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="insert_side_lowerright" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\UI\Assets\insert_side_lowerright.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="insert_side_none" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\UI\Assets\insert_side_none.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="insert_side_uppercenter" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\UI\Assets\insert_side_uppercenter.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="insert_side_upperleft" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\UI\Assets\insert_side_upperleft.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="insert_side_upperright" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\UI\Assets\insert_side_upperright.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="conductor_side" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\UI\Assets\conductor_side.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="cornerguard_side" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\UI\Assets\cornerguard_side.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="insert_side_multi_lowercenter" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\UI\Assets\insert_side_multi_lowercenter.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="insert_side_multi_lowerleft" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\UI\Assets\insert_side_multi_lowerleft.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="insert_side_multi_lowerright" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\UI\Assets\insert_side_multi_lowerright.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="insert_side_multi_uppercenter" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\UI\Assets\insert_side_multi_uppercenter.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="insert_side_multi_upperleft" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\UI\Assets\insert_side_multi_upperleft.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="insert_side_multi_upperright" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\UI\Assets\insert_side_multi_upperright.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="LABEL_SELECTEXCEL_ATTACHEDPARTS_FILTER" xml:space="preserve">
+    <value>先付部品ファイル(*.xlsx)|*.xlsx</value>
+  </data>
+  <data name="ERRMSG_EDIT_INSERT_SIDE_NOTSELECTED" xml:space="preserve">
+    <value>インサートを配置する側面を1つ以上選択してください。</value>
+  </data>
+  <data name="ERRMSG_EDIT_ATTACHEDPARTS_INPUTERROR" xml:space="preserve">
+    <value>入力値が正しくありません。確認してください。</value>
+  </data>
+  <data name="ERRMSG_EDIT_ATTACHEDPARTS_COLUMN_NOTSELECTED" xml:space="preserve">
+    <value>対象とする柱を1つ以上選択してください。</value>
+  </data>
+  <data name="ERRMSG_EDIT_INSERT_NOTSELECTED" xml:space="preserve">
+    <value>配置するインサートを選択してください。</value>
+  </data>
+  <data name="MSG_PLACE_INSERT_FINISH" xml:space="preserve">
+    <value>インサートが正常に配置されました。</value>
+  </data>
+  <data name="TRANS_PLACE_INSERT" xml:space="preserve">
+    <value>インサート配置</value>
+  </data>
+  <data name="ERRMSG_FAILED_OPEN_EDITATTACHEDPARTS" xml:space="preserve">
+    <value>以下のいずれかの処理が終了していません。
+・柱キープラン作成
+・モデル変換
+・先付部品登録</value>
+  </data>
+  <data name="MSG_PLACE_CONDUCTOR_FINISH" xml:space="preserve">
+    <value>避雷導体用電線が正常に配置されました。</value>
+  </data>
+  <data name="TRANS_PLACE_CONDUCTOR" xml:space="preserve">
+    <value>避雷導体用電線配置</value>
+  </data>
+  <data name="NAME_FACE_SIDE1" xml:space="preserve">
+    <value>1面</value>
+  </data>
+  <data name="NAME_FACE_SIDE2" xml:space="preserve">
+    <value>2面</value>
+  </data>
+  <data name="NAME_FACE_SIDE3" xml:space="preserve">
+    <value>3面</value>
+  </data>
+  <data name="NAME_FACE_SIDE4" xml:space="preserve">
+    <value>4面</value>
+  </data>
+  <data name="ERRMSG_DELETE_ATTACHEDPARTS_NOTSELECTED" xml:space="preserve">
+    <value>削除対象を選択してください。</value>
+  </data>
+  <data name="MSG_CONFIRM_DELETE_CONDUCTOR" xml:space="preserve">
+    <value>選択中柱から避雷導体用電線を削除してよろしいですか？</value>
+  </data>
+  <data name="MSG_CONFIRM_DELETE_INSERT" xml:space="preserve">
+    <value>選択中柱から選択中のインサートを削除してよろしいですか？</value>
+  </data>
+  <data name="MSG_CONFIRM_EDIT_CONDUCTOR" xml:space="preserve">
+    <value>配置済みの避雷導体用電線を編集してよろしいですか？</value>
+  </data>
+  <data name="MSG_CONFIRM_EDIT_INSERT" xml:space="preserve">
+    <value>配置済みのインサートを編集してよろしいですか？</value>
+  </data>
+  <data name="MSG_DELETE_CONDUCTOR_FINISH" xml:space="preserve">
+    <value>避雷導体用電線を削除しました。</value>
+  </data>
+  <data name="MSG_DELETE_INSERT_FINSH" xml:space="preserve">
+    <value>インサートを削除しました。</value>
+  </data>
+  <data name="MSG_EDIT_INSERT_FINISH" xml:space="preserve">
+    <value>インサートが正常に編集されました。</value>
+  </data>
+  <data name="TRANS_DELETE_CONDUCTOR" xml:space="preserve">
+    <value>避雷導体用電線削除</value>
+  </data>
+  <data name="TRANS_DELETE_INSERT" xml:space="preserve">
+    <value>インサート削除</value>
+  </data>
+  <data name="TRANS_EDIT_CONDUCTOR" xml:space="preserve">
+    <value>避雷導体用電線編集</value>
+  </data>
+  <data name="TRANS_EDIT_ISNERT" xml:space="preserve">
+    <value>インサート編集</value>
+  </data>
+  <data name="TRANS_SPLIT_COLUMN" xml:space="preserve">
+    <value>柱分割</value>
+  </data>
+  <data name="ERRMSG_TARGETCOLUMN_NOTEXIST" xml:space="preserve">
+    <value>変換対象の構造柱が存在しません。モデルを確認してください。</value>
+  </data>
+  <data name="NAME_VIEWPORT_TYPENAME_NOTITLE" xml:space="preserve">
+    <value>タイトルなし</value>
+  </data>
+  <data name="MSG_CONFIRM_INSERT_HASSAMEPLACEMENT" xml:space="preserve">
+    <value>選択中柱の中に、同じ配置条件で同じインサートが配置済みのものがあります。
+それ以外の柱に配置しますか？</value>
+  </data>
+  <data name="MSG_CONFIRM_REPLACE_CONDUCTOR" xml:space="preserve">
+    <value>選択中柱に避雷導体用電線が配置済みのものがあります。
+位置を置き換えてよろしいですか？</value>
+  </data>
+  <data name="MSG_EDIT_CORNERGUARDBOTTOMHEIGHT_FINISH" xml:space="preserve">
+    <value>コーナーガード下端高さが正常に編集されました。</value>
+  </data>
+  <data name="TRANS_EDIT_CORNERGUARD" xml:space="preserve">
+    <value>コーナーガード編集</value>
+  </data>
+  <data name="TRANS_CREATE_SCHEDULE" xml:space="preserve">
+    <value>集計表作成</value>
+  </data>
+  <data name="MSG_UPDATE_PCCOLUMNPLAN_FINISH" xml:space="preserve">
+    <value>部材図作成・更新処理が正常に終了しました。</value>
+  </data>
+  <data name="TRANS_UPDATE_PCCOLUMNPLAN" xml:space="preserve">
+    <value>部材図作成・更新</value>
+  </data>
+  <data name="TRANS_CREATE_LEVELTEMP_PCCOLUMNPLAN" xml:space="preserve">
+    <value>PC柱部材図レベルテンプレート作成</value>
+  </data>
+  <data name="TRANS_CREATE_PCCOLUMNPLAN" xml:space="preserve">
+    <value>PC柱部材図作成</value>
+  </data>
+  <data name="TRANS_SET_GLOBALPARAM" xml:space="preserve">
+    <value>グローバルパラメータ設定</value>
+  </data>
+  <data name="STATUS_CREATING_PCCOLUMNPLAN" xml:space="preserve">
+    <value>{0}/{1}部材図作成中・・・</value>
+  </data>
+  <data name="MSG_CONFIRM_DELETE_KEYPLANVIEW" xml:space="preserve">
+    <value>キープランは作成済みです。
+既存のビュー・シートを削除してよろしいですか？</value>
+  </data>
+  <data name="TRANS_DELETE_KEYPLANVIEW" xml:space="preserve">
+    <value>キープラン削除</value>
+  </data>
+  <data name="TRANS_UPDATE_SHOWCORNERGUARD" xml:space="preserve">
+    <value>コーナーガード表示更新</value>
+  </data>
+  <data name="ERRMSG_DELETE_ACTIVEVIEW" xml:space="preserve">
+    <value>削除対象のビューがアクティブです。
+他のビューをアクティブにして再実行してください。</value>
+  </data>
+  <data name="TRANS_SET_COLUMNPARAM" xml:space="preserve">
+    <value>柱インスタンスパラメータ設定</value>
+  </data>
+  <data name="ERRTOOLTIP_INTVAL_RANGE" xml:space="preserve">
+    <value>{0}～{1}の整数で入力してください</value>
+  </data>
+  <data name="ERRMSG_OPERATION_CONVERT_TRUE" xml:space="preserve">
+    <value>モデル変換済みです。</value>
+  </data>
+  <data name="ERRMSG_OPERATION_KEYPLAN_FALSE" xml:space="preserve">
+    <value>キープラン作成が未実行です。キープランを作成してから実行してください。</value>
+  </data>
+  <data name="STR_PLUSMINUS" xml:space="preserve">
+    <value>±</value>
+  </data>
+  <data name="ERRMSG_OPERATION_CONVERT_FALSE" xml:space="preserve">
+    <value>モデル変換が未実行です。モデル変換を行ってから実行してください。</value>
+  </data>
+  <data name="ERRMSG_OPERATION_MAINREBAR_FALSE" xml:space="preserve">
+    <value>主筋計画図作成が未実行です。主筋計画図を作成してから実行してください。</value>
+  </data>
+  <data name="ERRMSG_OPERATION_REGISTERATTACH_FALSE" xml:space="preserve">
+    <value>先付部品登録が未実行です。
+使用する先付部品を登録してから実行してください。</value>
+  </data>
+  <data name="WARNMSG_OPERATION_EDITATTACH_TRUE" xml:space="preserve">
+    <value>登録済みの先付部品で、先付部品編集済みです。
+登録情報を更新すると不整合が生じる可能性がありますが、よろしいですか？</value>
+  </data>
+  <data name="ERRMSG_CONVERT_LEVELTYPE_MISSING" xml:space="preserve">
+    <value>「レベル　下表示」タイプが存在しません。
+レベルタイプを追加してください。</value>
+  </data>
+  <data name="MSG_COLUMNMAINREBARPLAN_FINISH" xml:space="preserve">
+    <value>柱主筋計画図作成が正常に終了しました。</value>
+  </data>
+  <data name="TRANS_SET_SCHEDULEPARAM" xml:space="preserve">
+    <value>集計表パラメータ設定</value>
+  </data>
+  <data name="ERRMSG_OVER_MAINREBARPLAN_VIEWNUM_PERSHEET" xml:space="preserve">
+    <value>シートの最大主筋計画ビュー数（{0}）より大きいです。</value>
+  </data>
+  <data name="ERRMSG_CONVERT_JOINGIRDER_IS_LESSTHAN2" xml:space="preserve">
+    <value>以下の構造柱に接続する大梁が2本以上存在しません。
+レベル：{0}
+通芯位置：{1}
+構造柱ID：{2}</value>
+  </data>
+  <data name="TRANS_SET_SHEETPARAM" xml:space="preserve">
+    <value>シートパラメータ設定</value>
+  </data>
+  <data name="ERRMSG_PCCOLUMNPLAN_SHOW_NOTEXIST" xml:space="preserve">
+    <value>該当部材図ファイルが存在しません。</value>
+  </data>
+  <data name="ERRMSG_PCCOLUMNPLAN_PRINT_ACTIVEISNOTPARENT" xml:space="preserve">
+    <value>構造モデルをアクティブにして印刷を実行してください。</value>
+  </data>
+  <data name="ERRMSG_PRINT_SETTING" xml:space="preserve">
+    <value>印刷設定が正しく選択されていません。
+設定画面から確認してください。</value>
+  </data>
+  <data name="MSG_PCCOLUMNPLAN_NO_UPDATE" xml:space="preserve">
+    <value>最後に部材図を作成してから先付部品の変更はありません。
+部材図をすべて作成しなおしますか？</value>
+  </data>
+  <data name="ERRMSG_MARKSETTING_EXCEL_NODATA" xml:space="preserve">
+    <value>選択ファイルに読み込み対象のデータがありませんでした。
+選択ファイルを確認してください。</value>
+  </data>
+  <data name="MSG_CONFIRM_DELETE_FRAMINGELEATION" xml:space="preserve">
+    <value>軸組図は作成済みです。
+既存のビュー・シートを削除してよろしいですか？</value>
+  </data>
+  <data name="TRANS_DELETE_FRAMINGELEVATIONVIEW" xml:space="preserve">
+    <value>軸組図削除</value>
+  </data>
+  <data name="ERRMSG_VIEWTEMPLATE_NOTEXIST" xml:space="preserve">
+    <value>ビューテンプレートが存在しません。</value>
+  </data>
+  <data name="ERRMSG_CONVERT_SPLIT_SMALLSETTING" xml:space="preserve">
+    <value>以下の構造柱の分割高さを確認してください：
+{0}</value>
+  </data>
+  <data name="LABEL_EDITATTACHEDPARTS_COLUMNGRID_BASELEVELOFFSET" xml:space="preserve">
+    <value>基準レベル
+オフセット</value>
+  </data>
+  <data name="LABEL_EDITATTACHEDPARTS_COLUMNGRID_CASTDIRECTION" xml:space="preserve">
+    <value>
+打設方向</value>
+  </data>
+  <data name="LABEL_EDITATTACHEDPARTS_COLUMNGRID_CONCRETELENGTH" xml:space="preserve">
+    <value>
+コンクリート長</value>
+  </data>
+  <data name="LABEL_EDITATTACHEDPARTS_COLUMNGRID_CORNER_HEIGHT" xml:space="preserve">
+    <value>
+高さ</value>
+  </data>
+  <data name="LABEL_EDITATTACHEDPARTS_COLUMNGRID_CORNER_LEFTBOTTOM" xml:space="preserve">
+    <value>
+左下</value>
+  </data>
+  <data name="LABEL_EDITATTACHEDPARTS_COLUMNGRID_CORNER_LEFTTOP" xml:space="preserve">
+    <value>
+左上</value>
+  </data>
+  <data name="LABEL_EDITATTACHEDPARTS_COLUMNGRID_CORNER_RIGHTBOTTOM" xml:space="preserve">
+    <value>
+右下</value>
+  </data>
+  <data name="LABEL_EDITATTACHEDPARTS_COLUMNGRID_CORNER_RIGHTTOP" xml:space="preserve">
+    <value>
+右上</value>
+  </data>
+  <data name="LABEL_EDITATTACHEDPARTS_COLUMNGRID_GRIDLOCATION" xml:space="preserve">
+    <value>
+配置 通芯</value>
+  </data>
+  <data name="LABEL_EDITATTACHEDPARTS_COLUMNGRID_MARK" xml:space="preserve">
+    <value>
+符号</value>
+  </data>
+  <data name="LABEL_EDITATTACHEDPARTS_COLUMNGRID_PCCOLUMNPLANID" xml:space="preserve">
+    <value>
+部材図</value>
+  </data>
+  <data name="LABEL_EDITATTACHEDPARTS_COLUMNGRID_TOPLEVELOFFSET" xml:space="preserve">
+    <value>上位レベル
+オフセット</value>
+  </data>
+  <data name="MSG_PRINT_PCCOLUMNPLANSHEET_FINISH" xml:space="preserve">
+    <value>部材図シート印刷が正常に終了しました。</value>
+  </data>
+  <data name="STATUS_PRINTING_PCCOLUMNPLANSHEET" xml:space="preserve">
+    <value>{0}/{1}印刷中・・・</value>
+  </data>
+  <data name="TRANS_PRINT_PCCOLUMNPLANSHEET" xml:space="preserve">
+    <value>部材図シート印刷</value>
+  </data>
+  <data name="ERRMSG_PCCOLUMNPLAN_NOTEXIST" xml:space="preserve">
+    <value>作成済みの部材図ファイルが見つかりません。
+すべて作成し直しますか？</value>
+  </data>
+  <data name="ERRMSG_PCCOLUMNPLAN_TEMPLATE_NOTEXIST" xml:space="preserve">
+    <value>プロジェクト単位の部材図テンプレートが見つかりません。
+先付部品登録からやり直してください。</value>
+  </data>
+  <data name="MSG_CONFIRM_DELETE_COLUMNMAINREBARPLAN" xml:space="preserve">
+    <value>柱主筋計画図は作成済みです。
+既存のビュー・シートを削除してよろしいですか？</value>
+  </data>
+  <data name="TRANS_DELETE_COLUMNMAINREBARPLAN" xml:space="preserve">
+    <value>柱主筋計画図削除</value>
+  </data>
+  <data name="ERRMSG_INVALID_COL_DIAMETER" xml:space="preserve">
+    <value>以下の柱ファミリの主筋径が不正です。確認してください：
+ {0}</value>
+  </data>
+  <data name="ERRMSG_INVALID_JOINTTYPENAME" xml:space="preserve">
+    <value>以下の符号に設定された継手タイプが不正です。確認してください：
+ {0}</value>
+  </data>
+  <data name="TRANS_UPDATE_GRIDNAME" xml:space="preserve">
+    <value>通芯名称更新</value>
+  </data>
+  <data name="ERRMSG_INVALID_COL_LEN" xml:space="preserve">
+    <value>以下の柱で主筋長さが算出できませんでした。モデルを確認してください。
+{0}</value>
+  </data>
+  <data name="ERRMSG_SETATTACHEDPARTS_CONDUCTOR_NUM" xml:space="preserve">
+    <value>避雷導体用電線の数が複数ある、もしくは1つもありません。
+確認してください。</value>
+  </data>
+  <data name="ERRMSG_SETATTACHEDPARTS_CORNERGUARD_NUM" xml:space="preserve">
+    <value>コーナーガードの数が複数ある、もしくは1つもありません。
+確認してください。</value>
+  </data>
+  <data name="ERRMSG_SETATTACHEDPARTS_MAX_NUM" xml:space="preserve">
+    <value>先付部品に登録できるのは{0}までです。
+確認してください。</value>
+  </data>
+  <data name="ERRMSG_SETTING_FAILED_OPENFILE" xml:space="preserve">
+    <value>設定ファイルが開けませんでした。</value>
+  </data>
+  <data name="MSG_TITLE_EXCEPTION" xml:space="preserve">
+    <value>例外</value>
+  </data>
+  <data name="LABEL_EDITATTACHEDPARTS_COLUMNGRID_CORNER_BOTTOMHEIGHT" xml:space="preserve">
+    <value>
+下端からの高さ</value>
+  </data>
+  <data name="LABEL_CORNERGUARDBOTTOMHEIGHT_DEFAULT" xml:space="preserve">
+    <value>デフォルト値</value>
+  </data>
+  <data name="ERRMSG_SETATTACHEDPARTS_FAMILYTYPE_FAILEDLOAD" xml:space="preserve">
+    <value>以下のファミリタイプがロードできませんでした。
+確認してください。
+ファミリ：{0}
+タイプ：{1}</value>
+  </data>
+  <data name="ERRMSG_PLACEINSERT_DUPLICATE" xml:space="preserve">
+    <value>選択インサートが指定位置に配置済みです。
+配置を確認してください。</value>
+  </data>
+  <data name="MSG_EDIT_CONDUCTOR_FINISH" xml:space="preserve">
+    <value>避雷導体用電線が正常に編集されました。</value>
+  </data>
+  <data name="ERRMSG_CONVERT_BASEELEMENT_MISSING" xml:space="preserve">
+    <value>以下の構造柱に接続する床・基礎梁が存在しません。
+レベル：{0}
+通芯位置：{1}</value>
+  </data>
+  <data name="ERRMSG_OPERATION_PROJECTSETTING_FALSE" xml:space="preserve">
+    <value>プロジェクト設定が未実行です。
+プロジェクト設定を行ってから実行してください。</value>
+  </data>
+  <data name="WARNMSG_OPERATION_PROJECTSETTING_MAINREBAR_TRUE" xml:space="preserve">
+    <value>主筋計画図が作成済みです。
+プロジェクト設定を更新すると不整合が生じる可能性がありますが、よろしいですか？</value>
+  </data>
+  <data name="ERRMSG_PCCOLUMNPLAN_CORNERGUARDHEIGHT" xml:space="preserve">
+    <value>コーナーガードが1つ以上配置されていて、高さが0の柱が存在します。
+キープランを確認してください。
+レベル：{0}</value>
+  </data>
+  <data name="ERRMSG_PCCOLUMNPLAN_OPENED" xml:space="preserve">
+    <value>以下の部材図を閉じて再実行してください：
+{0}</value>
+  </data>
+  <data name="LABEL_EDITATTACHEDPARTS_COLUMNGRID_PCNAME" xml:space="preserve">
+    <value>
+部材名称</value>
+  </data>
+  <data name="ERRMSG_MAINREBAR_DIVSIZE_OVER" xml:space="preserve">
+    <value>主筋計画図の縮尺が大きすぎるため、1シートに納まりません。
+設定を確認してください。</value>
+  </data>
+  <data name="LABEL_CMD_JOINTCHECK" xml:space="preserve">
+    <value>柱脚高さ確認</value>
+  </data>
+  <data name="LABEL_JOINTCHECK_PANE" xml:space="preserve">
+    <value>柱脚高さ確認</value>
+  </data>
+  <data name="ICON_CMD_JOINTCHECK_L" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\ICON_CMD_JOINTCHECK_L.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="ICON_CMD_JOINTCHECK_S" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\ICON_CMD_JOINTCHECK_S.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="STATUS_JOINCHECK_COLUMN" xml:space="preserve">
+    <value>{0}/{1}柱脚高さ確認中・・・</value>
+  </data>
+  <data name="MSG_JOINCHECK_FINISH" xml:space="preserve">
+    <value>柱脚高さ確認が正常に終了しました。</value>
+  </data>
+  <data name="MSG_JOINCHECK_TOPELEMENT" xml:space="preserve">
+    <value>柱に取り付く梁がありません。</value>
+  </data>
+  <data name="ERRMSG_OPERATION_JOINCHECK_FALSE" xml:space="preserve">
+    <value>柱脚高さ確認が未実行です。柱脚高さ確認を実施してから、モデル変換を実行してください。</value>
+  </data>
+  <data name="TRANS_UPDATE_BEAMTOPLEVEL" xml:space="preserve">
+    <value>梁天端レベル更新</value>
+  </data>
+  <data name="TRANS_JOINCHECK_MODEL" xml:space="preserve">
+    <value>柱脚高さ確認</value>
+  </data>
+  <data name="ICON_DEFAULT_L" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\resources\icon_default_l.ico;System.Drawing.Icon, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="ICON_DEFAULT_S" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\resources\icon_default_s.ico;System.Drawing.Icon, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="ERRMSG_FAILED_WINDPROOF_ATTACHEDPARTS" xml:space="preserve">
+    <value>耐風梁のインサートが配置できませんでした。</value>
+  </data>
+  <data name="MSG_CONFIRM_SET_WINDPROOF_ATTACHEDPARTS" xml:space="preserve">
+    <value>耐風梁のインサートは既に配置されています。再配置しますか？</value>
+  </data>
+  <data name="TRANS_WINDPROOF_PLACE_INSERT" xml:space="preserve">
+    <value>耐風梁のインサート自動配置</value>
+  </data>
+  <data name="TRANS_WINDPROOF_DELETE_INSERT" xml:space="preserve">
+    <value>自動配置した耐風梁のインサート削除</value>
+  </data>
+  <data name="MSG_WINDPROOF_FINISH" xml:space="preserve">
+    <value>耐風梁のインサート自動配置が正常に終了しました。</value>
+  </data>
+  <data name="TRANS_SET_CHANGE_HISTORY" xml:space="preserve">
+    <value>部材図の変更履歴設定</value>
+  </data>
+  <data name="ERRMSG_COMMONHISTORYPHRASE_NOTSELECTED" xml:space="preserve">
+    <value>一つ定型文を選択してください。</value>
+  </data>
+  <data name="ERRMSG_NEWHISTORY_EMPTY" xml:space="preserve">
+    <value>新規履歴を入力し、リビジョンを指定してください。</value>
+  </data>
+  <data name="STATUS_CHECK_WINDPROOFBEAM_INSERT" xml:space="preserve">
+    <value>{0}/{1}耐風梁のインサート情報設定中・・・</value>
+  </data>
+  <data name="STATUS_CREATING_WINDPROOFBEAM_INSERT" xml:space="preserve">
+    <value>{0}/{1}耐風梁のインサート自動配置中・・・</value>
+  </data>
+  <data name="STATUS_DELETING_WINDPROOFBEAM_INSERT" xml:space="preserve">
+    <value>{0}/{1}自動配置した耐風梁のインサート削除中・・・</value>
+  </data>
+  <data name="STATUS_STORAGE_WINDPROOFBEAM_INSERT" xml:space="preserve">
+    <value>{0}/{1}耐風梁のインサート情報格納中・・・</value>
+  </data>
+  <data name="STATUS_JOINCHECK_GETTARGETELEMENT" xml:space="preserve">
+    <value>{0}/{1}対象要素を取得中・・・</value>
+  </data>
+  <data name="FORMAT_HISTORYDATA_CONTENT" xml:space="preserve">
+    <value>△{0} '{1} {2}</value>
+  </data>
+  <data name="FORMAT_HISTORYDATA_DISPLAYDATE" xml:space="preserve">
+    <value>yy.MM.dd</value>
+  </data>
+  <data name="ERRMSG_JOINCHECK_UPDATE_COLUMN_BASELEVELOFFSET" xml:space="preserve">
+    <value>下端高さが格納できません。</value>
+  </data>
+  <data name="MSG_JOINCHECK_UPDATE_COLUMN_BASELEVELOFFSET_FINISH" xml:space="preserve">
+    <value>全ての下端高さが更新されました。</value>
+  </data>
+  <data name="ERRMSG_ADD_REVISIONDATE_INTHEPAST" xml:space="preserve">
+    <value>追加しようとしているリビジョンの日付が、リビジョン：{0}より過去です。</value>
+  </data>
+  <data name="ERRMSG_EMPTY_REVISIONLIST" xml:space="preserve">
+    <value>リビジョンが存在しません。追加してください。</value>
+  </data>
+  <data name="ERRMSG_EMPTY_REVSISIONNO_DATE" xml:space="preserve">
+    <value>リビジョン、または、日付を入力してください。</value>
+  </data>
+  <data name="ERRMSG_EXIST_REVISION" xml:space="preserve">
+    <value>追加しようとしているリビジョンは既に存在します。</value>
+  </data>
+  <data name="ERRMSG_NOTSELECT_REVISION" xml:space="preserve">
+    <value>作成、更新する部材図のリビジョンを選択してください。</value>
+  </data>
+  <data name="ERRMSG_SELECTEDREV_SMALLER_THAN_CURREV" xml:space="preserve">
+    <value>現リビジョン以上なリビジョンを選択してください。</value>
+  </data>
+  <data name="ERRMSG_SMALLER_THAN_CURRENTREVISION" xml:space="preserve">
+    <value>現在のリビジョンより大きい数値を入力してください。</value>
+  </data>
+  <data name="ERRMSG_ADD_REVISIONDATE_NEWER" xml:space="preserve">
+    <value>追加しようとしているリビジョンの日付が、リビジョン：{0}より未来です。</value>
+  </data>
+  <data name="ERRMSG_WINDPROOF_CHECK_POSITION" xml:space="preserve">
+    <value>構造柱の同じ位置に複数の耐風梁が存在します。確認してください。</value>
+  </data>
+  <data name="MSG_CONFIRM_ADD_HIDDEN_HISTORY" xml:space="preserve">
+    <value>追加しようとしている履歴は最大表示件数（{0}件）を超えるため、表示されません。よろしいですか？</value>
+  </data>
+  <data name="STR_HISTORY_ADD_CONDUCTOR" xml:space="preserve">
+    <value>避雷導体用電線を追加</value>
+  </data>
+  <data name="STR_HISTORY_ADD_INSERT" xml:space="preserve">
+    <value>インサート{0}を追加</value>
+  </data>
+  <data name="STR_HISTORY_COMBINE" xml:space="preserve">
+    <value>{0}部材図と{1}部材図を統合（{0}部材図になる）</value>
+  </data>
+  <data name="STR_HISTORY_DECREASE_MEMBER" xml:space="preserve">
+    <value>柱メンバー{0}を除外</value>
+  </data>
+  <data name="STR_HISTORY_DEL_CONDUCTOR" xml:space="preserve">
+    <value>避雷導体用電線を削除</value>
+  </data>
+  <data name="STR_HISTORY_DEL_INSERT" xml:space="preserve">
+    <value>インサート{0}を削除</value>
+  </data>
+  <data name="STR_HISTORY_DIVIDE" xml:space="preserve">
+    <value>{0}部材図から{1}部材図を分割</value>
+  </data>
+  <data name="STR_HISTORY_INCREASE_MEMBER" xml:space="preserve">
+    <value>柱メンバー{0}が追加</value>
+  </data>
+  <data name="STR_HISTORY_SEPARATOR" xml:space="preserve">
+    <value>、 </value>
+  </data>
+  <data name="STR_HISTORY_UPDATE_CONDUCTOR" xml:space="preserve">
+    <value>避雷導体用電線を変更</value>
+  </data>
+  <data name="STR_HISTORY_UPDATE_INSERT" xml:space="preserve">
+    <value>インサート{0}を変更</value>
+  </data>
+  <data name="ERRMSG_MAINREBAR_CHECK_COLUMN" xml:space="preserve">
+    <value>最大主筋本数を超えて設定されています。
+主筋本数を確認してください。</value>
+  </data>
+  <data name="ERRMSG_HISTORY_DISABLED" xml:space="preserve">
+    <value>履歴管理フラグ、またはリビジョン情報が未設定のため、履歴管理画面が表示できません。
+再確認してください。</value>
+  </data>
+  <data name="ERRMSG_EMPTY_COMMONHISTORYPHRASES" xml:space="preserve">
+    <value>定型文ファイルが空です。
+定型文を以下ファイルに追加してください。
+{0}</value>
+  </data>
+  <data name="ERRMSG_SETTINGFILE_NOT_EXIST" xml:space="preserve">
+    <value>以下設定ファイルが指定パスに存在しません。
+ツールをアンインストールしてから、インストールしてください。
+{0}</value>
+  </data>
+  <data name="TRANS_DELETE_STRUCTCONNECTIONS" xml:space="preserve">
+    <value>既存構造接合の削除</value>
+  </data>
+  <data name="LABEL_CMD_ESTIMATIONMEMOEXPORT" xml:space="preserve">
+    <value>部材情報出力</value>
+  </data>
+  <data name="ERRMSG_OPERATION_UPDATEPCCOLUMNPLAN_FALSE" xml:space="preserve">
+    <value>部材図作成・更新が未実行です。
+部材図作成・更新を実施してから、積算メモ出力を実行してください。</value>
+  </data>
+  <data name="ICON_CMD_ESTIMATIONMEMO_L" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\resources\icon_cmd_estimationmemo_l.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="ICON_CMD_ESTIMATIONMEMO_S" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\resources\icon_cmd_estimationmemo_s.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="ERRMSG_ESTIMATIONMEMOEXPORT_CONVERTDATAFAILED" xml:space="preserve">
+    <value>部材図情報の取得に失敗しました。</value>
+  </data>
+  <data name="ERRMSG_ESTIMATIONMEMOEXPORT_EXPORTDATAFAILED" xml:space="preserve">
+    <value>部材図情報の出力に失敗しました。</value>
+  </data>
+  <data name="ERRMSG_ESTIMATIONMEMOEXPORT_TEMPLATENOTEXIST" xml:space="preserve">
+    <value>積算メモテンプレートファイルが見つかりません。</value>
+  </data>
+  <data name="ERRMSG_ESTIMATIONMEMOEXCEL_SHEETNOTEXIST" xml:space="preserve">
+    <value>積算メモテンプレートファイルに「NewSheet」シートが存在しません。
+テンプレートファイルを確認してください。</value>
+  </data>
+  <data name="EXCEL_SHEET_ESTIMATIONMEMO_NAME" xml:space="preserve">
+    <value>NewSheet</value>
+  </data>
+  <data name="STATUS_CREATING_ESTIMATIONMEMOSHEET" xml:space="preserve">
+    <value>{0}/{1}積算メモシートを作成中・・・</value>
+  </data>
+  <data name="ERRMSG_PARENTMODEL_IS_NOTDETACTH" xml:space="preserve">
+    <value>構造モデルが共有モデルですが、中央モデルからアタッチしていませんので、部材図情報出力が失敗しました。</value>
+  </data>
+  <data name="ERRMSG_ESTIMATIONMEMOEXPORT_UNABLEDELETEEXISTEDFILE" xml:space="preserve">
+    <value>既存ファイルが削除できません。ファイルを開いている場合、ファイルを閉じたら再実行してください。</value>
+  </data>
+  <data name="LABEL_CMD_PREPAREINADVANCE" xml:space="preserve">
+    <value>事前準備</value>
+  </data>
+  <data name="MSG_PREPAREINADVANCE_FINISH" xml:space="preserve">
+    <value>事前準備が正常に終了しました。</value>
+  </data>
+  <data name="STATUS_PREPAREINADVANCE_SUB_UPDATEVAL" xml:space="preserve">
+    <value>{0}/{1}対象構造柱属性を調整中・・・</value>
+  </data>
+  <data name="TRANS_PREPAREINADVANCE" xml:space="preserve">
+    <value>事前準備</value>
+  </data>
+  <data name="MSG_ESTIMATIONMEMOEXPORT_FINISH" xml:space="preserve">
+    <value>部材図情報出力が正常に終了しました。</value>
+  </data>
+  <data name="STATUS_ESTIMATIONMEMOEXPORT_SUB_EXPORTESTIMATIONMEMO" xml:space="preserve">
+    <value>{0}/{1}部材図情報出力中・・・</value>
+  </data>
+  <data name="STATUS_ESTIMATIONMEMOEXPORT_SUB_GETEXPORTDATA" xml:space="preserve">
+    <value>{0}/{1}部材図グループより部材図情報取得中・・・</value>
+  </data>
+  <data name="ERRMSG_PREPAREINADVANCE_CORECNTNOTMULTIPLEOF4" xml:space="preserve">
+    <value>下記構造柱のファミリタイプの芯鉄筋本数が4の倍数ではありません。
+{0}</value>
+  </data>
+  <data name="ERRMSG_PREPAREINADVANCE_INCORRECTHOOPDIAMETER" xml:space="preserve">
+    <value>下記構造柱のファミリタイプの帯筋径が不正です。
+{0}</value>
+  </data>
+  <data name="ERRMSG_PREPAREINADVANCE_XY2CNTGREATERTHANXY1" xml:space="preserve">
+    <value>下記構造柱のファミリタイプのX・Y方向2段筋本数がX・Y方向1段筋本数より大きいです。
+{0}</value>
+  </data>
+  <data name="ERRMSG_PARAMETERMAPPING_MAPPINGFILENOTEXIST" xml:space="preserve">
+    <value>マッピングファイルが存在しません。
+確認してください。</value>
+  </data>
+  <data name="ERRMSG_MAPPINGTABLEEXCEL_SHEETNOTEXIST" xml:space="preserve">
+    <value>マッピングテーブルファイルに「{0}」シートが存在しません。
+デフォルトファイルを確認してください。</value>
+  </data>
+  <data name="EXCEL_SHEET_MAPPINGTABLE_NAME" xml:space="preserve">
+    <value>MappingTable</value>
+  </data>
+  <data name="ERRMSG_MAPPINGTABLE_EMPTYPARAMVAL" xml:space="preserve">
+    <value>マッピングテーブルファイルに不備があります。処理を中止します。
+{0}</value>
+  </data>
+  <data name="ERRMSG_PARAMETERMAPPING_MAPPINGFILEUNABLETOOPEN" xml:space="preserve">
+    <value>マッピングテーブルファイルが開けません。再確認してください。</value>
+  </data>
+  <data name="ERRMSG_PARAMETERMAPPING_MAPPINGFILEINVALID" xml:space="preserve">
+    <value>マッピングファイルが不正です。再確認してください。</value>
+  </data>
+  <data name="ICON_CMD_PREPAREINADVANCE_L" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\resources\icon_cmd_prepareinadvance_l.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="ICON_CMD_PREPAREINADVANCE_S" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\resources\icon_cmd_prepareinadvance_s.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="LABEL_CMD_BULKPRINT" xml:space="preserve">
+    <value>一括印刷</value>
+  </data>
+  <data name="STR_INSERTSIDEVERTYPE_FROMCOLBOTTOM" xml:space="preserve">
+    <value>柱脚から</value>
+  </data>
+  <data name="STR_INSERTSIDEVERTYPE_FROMCOLTOP" xml:space="preserve">
+    <value>柱頭から</value>
+  </data>
+  <data name="ICON_CMD_BULKPRINT_L" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\ICON_CMD_BULKPRINT_L.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="ICON_CMD_BULKPRINT_S" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\ICON_CMD_BULKPRINT_S.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="insert_side_colbotcenter" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\UI\Assets\insert_side_colbotcenter.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="insert_side_colbotleft" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\UI\Assets\insert_side_colbotleft.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="insert_side_colbotright" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\UI\Assets\insert_side_colbotright.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="insert_side_coltopcenter" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\UI\Assets\insert_side_coltopcenter.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="insert_side_coltopleft" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\UI\Assets\insert_side_coltopleft.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="insert_side_coltopright" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\UI\Assets\insert_side_coltopright.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="insert_side_multi_colbotcenter" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\UI\Assets\insert_side_multi_colbotcenter.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="insert_side_multi_colbotleft" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\UI\Assets\insert_side_multi_colbotleft.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="insert_side_multi_colbotright" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\UI\Assets\insert_side_multi_colbotright.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="insert_side_multi_coltopcenter" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\UI\Assets\insert_side_multi_coltopcenter.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="insert_side_multi_coltopleft" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\UI\Assets\insert_side_multi_coltopleft.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="insert_side_multi_coltopright" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\UI\Assets\insert_side_multi_coltopright.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="TRANS_UPDATE_PCCOLUMNPLANGROUP" xml:space="preserve">
+    <value>構造柱の部材図グループの更新</value>
+  </data>
+  <data name="ICON_CMD_DEGITALCHECK_L" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\ICON_CMD_DEGITALCHECK_L.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="LABEL_CMD_DEGITALCHECK" xml:space="preserve">
+    <value>デジタルチェック</value>
+  </data>
+  <data name="STATUS_COMPAREPARAMETER" xml:space="preserve">
+    <value>{0}/{1}パラメータ比較中・・・</value>
+  </data>
+  <data name="STATUS_DEGITALCHECK_MAIN" xml:space="preserve">
+    <value>デジタルチェックを実行中・・・</value>
+  </data>
+  <data name="STATUS_DEGITALCHECK_SUB_UPDATEVAL" xml:space="preserve">
+    <value>{0}/{1}チェック対象のパラメータを取得中・・・</value>
+  </data>
+  <data name="STATUS_DEGITALCHECK_SUB_COMPARE" xml:space="preserve">
+    <value>{0}/{1}パラメータをチェック中・・・</value>
+  </data>
+  <data name="STATUS_DEGITALCHECK_SUB_OUTPUT" xml:space="preserve">
+    <value>{0}/{1}結果をExcelファイルに書き出し中・・・</value>
+  </data>
+  <data name="ERRMSG_DEGITALCHECK_DIFFERENCEMODEL" xml:space="preserve">
+    <value>比較先のモデルが異なります</value>
+  </data>
+  <data name="ERRMSG_DEGITALCHECK_FAILED" xml:space="preserve">
+    <value>デジタルチェックに失敗しました。</value>
+  </data>
+  <data name="ERRMSG_DEGITALCHECK_SAMEDOC" xml:space="preserve">
+    <value>比較先のrvtファイルが比較元のrvtファイルと同じです。</value>
+  </data>
+  <data name="MSG_DEGITALCHECK_CONFIRMATION" xml:space="preserve">
+    <value>結果を確認しますか？</value>
+  </data>
+  <data name="MSG_DEGITALCHECK_FINISH" xml:space="preserve">
+    <value>デジタルチェックが正常に終了しました。</value>
+  </data>
+  <data name="NAME_DEGITALCHECK_TEMPLETEPATH" xml:space="preserve">
+    <value>DegitalCheckTemplate.xlsx</value>
+  </data>
+  <data name="ERRMSG_DEGITALCHECK_NOTEMPLATE" xml:space="preserve">
+    <value>デジタルチェック用テンプレートファイルが存在しません。</value>
+  </data>
+  <data name="ERRMSG_DEGITALCHECK_SERRMSG_DEGITALCHECK_CANNOTOPENDOC" xml:space="preserve">
+    <value>選択したrvtファイルを開くことができません。</value>
+  </data>
+  <data name="ERRMSG_DEGITALCHECK_CANNOTGETPARAM" xml:space="preserve">
+    <value>パラメータの取得に失敗しました。</value>
+  </data>
+  <data name="ERRMSG_DEGITALCHECK_MAPPINGTABLE" xml:space="preserve">
+    <value>マッピングテーブルを確認してください。</value>
+  </data>
+</root>

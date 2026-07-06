@@ -1,0 +1,447 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <ResolveAssemblyWarnOrErrorOnTargetArchitectureMismatch>
+      None
+    </ResolveAssemblyWarnOrErrorOnTargetArchitectureMismatch>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{4E7B80EA-CEF1-4BBF-8C94-C156FA17C782}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>FsrpcDiagram</RootNamespace>
+    <AssemblyName>FsrpcDiagram</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <StartAction>Program</StartAction>
+    <StartProgram>$(ProgramW6432)\Autodesk\Revit 2019\Revit.exe</StartProgram>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <StartAction>Program</StartAction>
+    <StartProgram>$(ProgramW6432)\Autodesk\Revit 2019\Revit.exe</StartProgram>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\x64\Debug\</OutputPath>
+    <DefineConstants>DEBUG</DefineConstants>
+    <DebugType>embedded</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+    <OutputPath>bin\x64\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>false</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="AdWindows">
+      <HintPath>$(ProgramW6432)\Autodesk\Revit 2021\AdWindows.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Microsoft.Office.Interop.Excel, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Office.Interop.Excel.15.0.4795.1001\lib\net20\Microsoft.Office.Interop.Excel.dll</HintPath>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </Reference>
+    <Reference Include="Microsoft.WindowsAPICodePack, Version=1.1.4.0, Culture=neutral, PublicKeyToken=8985beaab7ea3f04, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft-WindowsAPICodePack-Core.1.1.4\lib\net48\Microsoft.WindowsAPICodePack.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.WindowsAPICodePack.Shell, Version=1.1.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\WindowsAPICodePack-Shell.1.1.1\lib\Microsoft.WindowsAPICodePack.Shell.dll</HintPath>
+    </Reference>
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="RevitAPI">
+      <HintPath>$(ProgramW6432)\Autodesk\Revit 2021\RevitAPI.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="RevitAPIUI">
+      <HintPath>$(ProgramW6432)\Autodesk\Revit 2021\RevitAPIUI.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xaml" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="WindowsBase" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="..\FsrpcProgress\ProgressConst.cs">
+      <Link>Utils\ProgressConst.cs</Link>
+    </Compile>
+    <Compile Include="App.cs" />
+    <Compile Include="ColumnKeyPlan\ColumnKeyPlanCmd.cs" />
+    <Compile Include="ColumnKeyPlan\Updater\DetailComponentUpdater.cs" />
+    <Compile Include="ColumnMainRebarPlan\ColumnDimension.cs" />
+    <Compile Include="ColumnMainRebarPlan\ColumnMainRebarPlanCmd.cs" />
+    <Compile Include="ConvertModel\ConvertModelCmd.cs" />
+    <Compile Include="ConvertModel\Failure\JoinGeometryFailure.cs" />
+    <Compile Include="ConvertModel\Updater\StructuralFoundationUpdater.cs" />
+    <Compile Include="DegitalCheck\CompareParameter.cs" />
+    <Compile Include="DegitalCheck\DegitalCheckCmd.cs" />
+    <Compile Include="EstimationMemo\EstimationMemoExcelBookOperator.cs" />
+    <Compile Include="EstimationMemo\EstimationMemoExcelSheetOperator.cs" />
+    <Compile Include="EstimationMemo\EstimationMemoExportCmd.cs" />
+    <Compile Include="ExtensibleStorage\ExtensibleStorageBase.cs" />
+    <Compile Include="ExtensibleStorage\FsrpcOperationFlag.cs" />
+    <Compile Include="ExtensibleStorage\FsrpcColumnData.cs" />
+    <Compile Include="ExtensibleStorage\FsrpcConstructionData.cs" />
+    <Compile Include="ExtensibleStorage\FsrpcHistoryData.cs" />
+    <Compile Include="ExtensibleStorage\FsrpcRelDiagram.cs" />
+    <Compile Include="ExtensibleStorage\FsrpcRevisionData.cs" />
+    <Compile Include="FramingElevationView\ColumnDimensions.cs" />
+    <Compile Include="FramingElevationView\FramingElevationViewCmd.cs" />
+    <Compile Include="FramingElevationView\GridDimensions.cs" />
+    <Compile Include="FramingElevationView\LevelDimensions.cs" />
+    <Compile Include="JoinCheck\EventHandler\JoinCheckElementEventHandler.cs" />
+    <Compile Include="JoinCheck\EventHandler\SetBottomOffsetEventHandler.cs" />
+    <Compile Include="JoinCheck\JointCheckCmd.cs" />
+    <Compile Include="ManagePcColumnPlan\EventHandler\SetWindproofAttachedPartsEventHandler.cs" />
+    <Compile Include="ManagePcColumnPlan\EventHandler\ShowHistoryListEventHandler.cs" />
+    <Compile Include="ManagePcColumnPlan\Failure\DuplicatePositionFailure.cs" />
+    <Compile Include="MappingTable\MappingTableExcelBookOperator.cs" />
+    <Compile Include="MappingTable\MappingTableExcelSheetOperator.cs" />
+    <Compile Include="Models\EstimationMemoColumnModel.cs" />
+    <Compile Include="PrepareInAdvance\PrepareInAdvanceCmd.cs" />
+    <Compile Include="Test\TestDeleteBackupFileCmd.cs" />
+    <Compile Include="Test\TestExportCategoryJapaneseName.cs" />
+    <Compile Include="UI\CommonHistoryPhraseListDlg.xaml.cs">
+      <DependentUpon>CommonHistoryPhraseListDlg.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Converter\InverseBooleanConverter.cs" />
+    <Compile Include="UI\DegitalCheckDlg.xaml.cs">
+      <DependentUpon>DegitalCheckDlg.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\JointCheckPane.xaml.cs">
+      <DependentUpon>JointCheckPane.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\RevisionManagementDlg.xaml.cs">
+      <DependentUpon>RevisionManagementDlg.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\ViewModel\CommonHistoryPhraseViewModel.cs" />
+    <Compile Include="UI\ViewModel\JointCheckViewModel.cs" />
+    <Compile Include="ManagePcColumnPlan\ApplyAttachedPartsInfo.cs" />
+    <Compile Include="ManagePcColumnPlan\AttachedPartsExcelOperator\AttachedPartsExcelBookOperator.cs" />
+    <Compile Include="ManagePcColumnPlan\AttachedPartsExcelOperator\AttachedPartsExcelSheetOperator.cs" />
+    <Compile Include="ManagePcColumnPlan\EventHandler\EditAttachedPartsEventHandler.cs" />
+    <Compile Include="ManagePcColumnPlan\EventHandler\PrintPcColumnPlanEventHandler.cs" />
+    <Compile Include="ManagePcColumnPlan\EventHandler\SetAttachedPartsEventHandler.cs" />
+    <Compile Include="ManagePcColumnPlan\EventHandler\ShowPcColumnPlanEventHandler.cs" />
+    <Compile Include="ManagePcColumnPlan\EventHandler\UpdatePcColumnPlanEventHandler.cs" />
+    <Compile Include="ManagePcColumnPlan\Failure\UpdatePcColumnPlanFailure.cs" />
+    <Compile Include="ManagePcColumnPlan\ManagePcColumnPlanCmd.cs" />
+    <Compile Include="ManagePcColumnPlan\PcColumnPlanDimensions.cs" />
+    <Compile Include="ManagePcColumnPlan\PcColumnPlanGlobalParam.cs" />
+    <Compile Include="ManagePcColumnPlan\PcColumnPlanInstanceParam.cs" />
+    <Compile Include="ManagePcColumnPlan\PcColumnPlanOpeationBase.cs" />
+    <Compile Include="ManagePcColumnPlan\PcColumnPlanPlaceAttachedParts.cs" />
+    <Compile Include="ManagePcColumnPlan\PcColumnPlanUpdateTagPosition.cs" />
+    <Compile Include="ManagePcColumnPlan\UpdatePcColumnPlan.cs" />
+    <Compile Include="Models\ColumnConvertModel.cs" />
+    <Compile Include="Models\ColumnGirderJointModel.cs" />
+    <Compile Include="Models\ColumnRebarModel.cs" />
+    <Compile Include="Models\DesignLinkColumnModel.cs" />
+    <Compile Include="Models\LevelJointModel.cs" />
+    <Compile Include="Models\MainRebarGroupModel.cs" />
+    <Compile Include="Models\OperationFlagModel.cs" />
+    <Compile Include="Models\PcColumnPlanGroupModel.cs" />
+    <Compile Include="Models\PcColumnPlanGroupSaveModel.cs" />
+    <Compile Include="ProjectSetting\MarkExcelOperator\MarkExcelSheetOperator.cs" />
+    <Compile Include="ProjectSetting\MarkExcelOperator\MarkExcelBookOperator.cs" />
+    <Compile Include="ManagePcColumnPlan\EventHandler\SelectPcColumnPlanEventHandler.cs" />
+    <Compile Include="Setting\SettingDlgCmd.cs" />
+    <Compile Include="Setting\SettingFileXml.cs" />
+    <Compile Include="Test\TestGetAttachedElementsCmd.cs" />
+    <Compile Include="Test\TestMainRebarGroupCmd.cs" />
+    <Compile Include="Test\TestToCreatePcColumnPlanCmd.cs" />
+    <Compile Include="Test\TestToFindConnectedFloor.cs" />
+    <Compile Include="Test\TestToPlaceAtachedPartsCmd.cs" />
+    <Compile Include="Test\TestToPrintSheets.cs" />
+    <Compile Include="Test\TestToSplitColumnCmd.cs" />
+    <Compile Include="UI\EditAttchedPartsDlgCtrl\EditAttachedPartsUtils.cs" />
+    <Compile Include="UI\EditAttchedPartsDlgCtrl\EditCornerguardCtrl.xaml.cs">
+      <DependentUpon>EditCornerguardCtrl.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\EditAttchedPartsDlgCtrl\EditConductorCtrl.xaml.cs">
+      <DependentUpon>EditConductorCtrl.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\EditAttchedPartsDlgCtrl\EditInsertCtrl.xaml.cs">
+      <DependentUpon>EditInsertCtrl.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\PcColumnHistoryDlg.xaml.cs">
+      <DependentUpon>PcColumnHistoryDlg.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\SetAttachedPartsDlg.xaml.cs">
+      <DependentUpon>SetAttachedPartsDlg.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Converter\BoolToEnumConverter.cs" />
+    <Compile Include="UI\EditAttachedPartsDlg.xaml.cs">
+      <DependentUpon>EditAttachedPartsDlg.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\SourceProvider\EnumSourceProvider.cs" />
+    <Compile Include="UI\SourceProvider\HoopShapeEnumSourceProvider.cs" />
+    <Compile Include="UI\ManagePcColumnPlanPane.xaml.cs">
+      <DependentUpon>ManagePcColumnPlanPane.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\ModelConvertSettingDlg.xaml.cs">
+      <DependentUpon>ModelConvertSettingDlg.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\SettingDlg.xaml.cs">
+      <DependentUpon>SettingDlg.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Validation\DoubleValidationRule.cs" />
+    <Compile Include="UI\Validation\IntValidationRule.cs" />
+    <Compile Include="UI\Validation\StringValidationRule.cs" />
+    <Compile Include="UI\ViewModel\EditAttachedPartsDlgViewModel.cs" />
+    <Compile Include="UI\ViewModel\PcColumnPlanHistoryDataViewModel.cs" />
+    <Compile Include="UI\ViewModel\RevisionDataViewModel.cs" />
+    <Compile Include="UI\ViewModel\SetAttachedPartsViewModel.cs" />
+    <Compile Include="UI\ViewModel\ManagePcColumnPlanViewModel.cs" />
+    <Compile Include="UI\ViewModel\ProjectSettingModel.cs" />
+    <Compile Include="ProjectSetting\ProjectSettingCmd.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Test\TestPlaceDetailCompoCmd.cs" />
+    <Compile Include="Test\TestExportParamCmd.cs" />
+    <Compile Include="Test\TestParamModel.cs" />
+    <Compile Include="UI\ProjectSettingDlg.xaml.cs">
+      <DependentUpon>ProjectSettingDlg.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\ViewModel\BaseViewModel.cs" />
+    <Compile Include="UI\ViewModel\SettingModel.cs" />
+    <Compile Include="Utils\ColumnUtilities.cs" />
+    <Compile Include="Utils\Const.cs" />
+    <Compile Include="Utils\ConvertUtilities.cs" />
+    <Compile Include="Utils\CsvFile.cs" />
+    <Compile Include="Utils\DateTimeUtilities.cs" />
+    <Compile Include="Utils\DiaphragmUtilities.cs" />
+    <Compile Include="Utils\ExcelCommon\BookManagerBase.cs" />
+    <Compile Include="Utils\ExcelCommon\ManageComObject.cs" />
+    <Compile Include="Utils\ExcelCommon\SheetManagerBase.cs" />
+    <Compile Include="Utils\FamilyLoadOption.cs" />
+    <Compile Include="Utils\FileManager.cs" />
+    <Compile Include="Utils\FileWriter.cs" />
+    <Compile Include="Utils\GeomUtilities.cs" />
+    <Compile Include="Utils\LogUtility.cs" />
+    <Compile Include="Utils\MessageWithCommands.cs" />
+    <Compile Include="Utils\Options\FamilyLoadOptionOverwrite.cs" />
+    <Compile Include="Utils\ProgressManager.cs" />
+    <Compile Include="Utils\ScheduleUtils.cs" />
+    <Compile Include="Utils\SelectionFilter\StructuralColumnSelectionFilter.cs" />
+    <Compile Include="Utils\SharedParameterManager.cs" />
+    <Compile Include="Utils\Utilities.cs" />
+    <Compile Include="Utils\XmlFile.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="FsrpcDiagram.addin">
+      <SubType>Designer</SubType>
+    </Content>
+    <Resource Include="UI\Assets\insert_side_colbotcenter.png" />
+    <Resource Include="UI\Assets\insert_side_colbotleft.png" />
+    <Resource Include="UI\Assets\insert_side_colbotright.png" />
+    <Resource Include="UI\Assets\insert_side_coltopcenter.png" />
+    <Resource Include="UI\Assets\insert_side_coltopleft.png" />
+    <Resource Include="UI\Assets\insert_side_coltopright.png" />
+    <Resource Include="UI\Assets\insert_side_multi_colbotcenter.png" />
+    <Resource Include="UI\Assets\insert_side_multi_colbotleft.png" />
+    <Resource Include="UI\Assets\insert_side_multi_colbotright.png" />
+    <Resource Include="UI\Assets\insert_side_multi_coltopcenter.png" />
+    <Resource Include="UI\Assets\insert_side_multi_coltopleft.png" />
+    <Resource Include="UI\Assets\insert_side_multi_coltopright.png" />
+    <None Include="Resources\ICON_CMD_ESTIMATIONMEMO_L.png" />
+    <None Include="Resources\ICON_CMD_ESTIMATIONMEMO_S.png" />
+    <None Include="Resources\ICON_CMD_PREPAREINADVANCE_L.png" />
+    <None Include="Resources\ICON_CMD_PREPAREINADVANCE_S.png" />
+    <Content Include="Resources\ICON_CMD_BULKPRINT_L.png" />
+    <Content Include="Resources\ICON_CMD_BULKPRINT_S.png" />
+    <None Include="Resources\ICON_CMD_DEGITALCHECK_L.png" />
+    <Content Include="SettingFiles\定型文.txt" />
+    <None Include="SettingFiles\DegitalCheckTemplate.xlsx" />
+    <None Include="SettingFiles\FSRPC_主筋図_下端決定注釈.rfa" />
+    <None Include="SettingFiles\FSRPC_主筋図_主筋タグ.rfa" />
+    <None Include="SettingFiles\FSRPC_主筋図_定着板.rfa" />
+    <None Include="SettingFiles\FSRPC_主筋図_定着板タグ.rfa" />
+    <None Include="SettingFiles\FSRPC_主筋図_床オフセット注釈.rfa" />
+    <None Include="SettingFiles\FSRPC_主筋図_構造柱タグ.rfa" />
+    <None Include="SettingFiles\FSRPC_主筋図_継手タグ.rfa" />
+    <None Include="SettingFiles\FSRPC_軸組図_床オフセット注釈.rfa" />
+    <None Include="SettingFiles\FSRPC_軸組図_柱タグ.rfa" />
+    <None Include="SettingFiles\MappingTable.xlsx" />
+    <None Include="SettingFiles\積算メモ.xlsm" />
+    <Resource Include="UI\Assets\cornerguard_side.png" />
+    <Resource Include="UI\Assets\conductor_side.png" />
+    <Resource Include="UI\Assets\insert_side_multi_upperright.png" />
+    <Resource Include="UI\Assets\insert_side_multi_upperleft.png" />
+    <Resource Include="UI\Assets\insert_side_multi_uppercenter.png" />
+    <Resource Include="UI\Assets\insert_side_multi_lowerright.png" />
+    <Resource Include="UI\Assets\insert_side_multi_lowerleft.png" />
+    <Resource Include="UI\Assets\insert_side_multi_lowercenter.png" />
+    <Resource Include="UI\Assets\insert_side_upperright.png" />
+    <Resource Include="UI\Assets\insert_side_upperleft.png" />
+    <Resource Include="UI\Assets\insert_side_uppercenter.png" />
+    <Resource Include="UI\Assets\insert_side_none.png" />
+    <Resource Include="UI\Assets\insert_side_lowerright.png" />
+    <Resource Include="UI\Assets\insert_side_lowerleft.png" />
+    <Resource Include="UI\Assets\insert_side_lowercenter.png" />
+    <Resource Include="UI\Assets\insert_topbottom_none.png" />
+    <Resource Include="UI\Assets\insert_topbottom_twover.png" />
+    <Resource Include="UI\Assets\insert_topbottom_twohori.png" />
+    <Resource Include="UI\Assets\insert_topbottom_one.png" />
+    <Resource Include="UI\Assets\insert_topbottom_four.png" />
+    <None Include="Resources\ICON_CMD_CONVERTMODEL_L.png" />
+    <None Include="Resources\ICON_CMD_MANAGEPCPLAN_L.png" />
+    <None Include="Resources\ICON_CMD_MANAGEPCPLAN_S.png" />
+    <None Include="Resources\ICON_CMD_PROJECTSETTING_L.png" />
+    <None Include="Resources\ICON_CMD_PROJECTSETTING_S.png" />
+    <None Include="Resources\ICON_CMD_SETTING_L.png" />
+    <None Include="Resources\ICON_CMD_SETTING_S.png" />
+    <None Include="Resources\ICON_CMD_FRAMING_L.png" />
+    <None Include="Resources\ICON_CMD_FRAMING_S.png" />
+    <None Include="Resources\ICON_CMD_KEYPLAN_L.png" />
+    <None Include="Resources\ICON_CMD_KEYPLAN_S.png" />
+    <None Include="Resources\ICON_CMD_REBAR_L.png" />
+    <None Include="Resources\ICON_CMD_REBAR_S.png" />
+    <None Include="Resources\ICON_CMD_JOINTCHECK_L.png" />
+    <None Include="Resources\ICON_CMD_JOINTCHECK_S.png" />
+    <None Include="Resources\ICON_DEFAULT_L.ico" />
+    <None Include="Resources\ICON_DEFAULT_S.ico" />
+    <Content Include="SettingFiles\FsrpcSharedParam.txt" />
+    <Content Include="SettingFiles\SettingFile.xml" />
+    <None Include="packages.config" />
+    <None Include="Resources\ICON_CMD_CONVERTMODEL_S.png" />
+    <None Include="SettingFiles\FSRPC_PCa柱部材図.rvt" />
+    <None Include="SettingFiles\FSRPC_キープラン_図面枠.rfa" />
+    <None Include="SettingFiles\FSRPC_キープラン_柱.rfa" />
+    <None Include="SettingFiles\FSRPC_キープラン_柱タグ.rfa" />
+    <None Include="SettingFiles\FSRPC_キープラン_柱符号タグ.rfa" />
+    <None Include="SettingFiles\FSRPC_ダイヤフラム.rfa" />
+    <None Include="SettingFiles\FSRPC_ビューテンプレート.rvt" />
+    <None Include="SettingFiles\FSRPC_主筋図_主筋.rfa" />
+    <None Include="SettingFiles\FSRPC_主筋図_図面枠.rfa" />
+    <None Include="SettingFiles\FSRPC_軸組図_図面枠.rfa" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup />
+  <ItemGroup>
+    <Page Include="UI\CommonHistoryPhraseListDlg.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\DegitalCheckDlg.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\JointCheckPane.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\Assets\StyleDictionary.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UI\EditAttchedPartsDlgCtrl\EditCornerguardCtrl.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UI\EditAttchedPartsDlgCtrl\EditConductorCtrl.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UI\EditAttchedPartsDlgCtrl\EditInsertCtrl.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\PcColumnHistoryDlg.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\RevisionManagementDlg.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\SetAttachedPartsDlg.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\EditAttachedPartsDlg.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\ManagePcColumnPlanPane.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\ModelConvertSettingDlg.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\ProjectSettingDlg.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\SettingDlg.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <PropertyGroup>
+    <PostBuildEvent>if not exist "$(ProgramData)\Autodesk\REVIT\Addins\2021\FsrpcDiagram\" mkdir "$(ProgramData)\Autodesk\REVIT\Addins\2021\FsrpcDiagram\"
+if exist "$(ProgramData)\Autodesk\REVIT\Addins\2021" copy "$(ProjectDir)*.addin" "$(ProgramData)\Autodesk\REVIT\Addins\2021"
+if exist "$(ProgramData)\Autodesk\REVIT\Addins\2021" copy "$(ProjectDir)$(OutputPath)*.dll" "$(ProgramData)\Autodesk\REVIT\Addins\2021\FsrpcDiagram\"
+if exist "$(ProgramData)\Autodesk\REVIT\Addins\2021\FsrpcDiagram" copy "$(ProjectDir)SettingFiles\*.*" "$(ProgramData)\Autodesk\REVIT\Addins\2021\FsrpcDiagram\"</PostBuildEvent>
+  </PropertyGroup>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+  <Target Name="AfterClean">
+    <Delete Files="$(AppData)\Autodesk\REVIT\Addins\2019\FsrpcDiagram.addin" />
+    <Delete Files="$(AppData)\Autodesk\REVIT\Addins\2019\FsrpcDiagram.dll" />
+  </Target>
+</Project>

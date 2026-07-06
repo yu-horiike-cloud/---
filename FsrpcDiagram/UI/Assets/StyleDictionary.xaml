@@ -1,0 +1,229 @@
+﻿<ResourceDictionary 
+	x:Class="FsrpcDiagram.UI.Asset.StyleDictionary"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+	xmlns:col="clr-namespace:System.Collections;assembly=mscorlib" 
+    xmlns:prop="clr-namespace:FsrpcDiagram.Properties"
+    xmlns:converter="clr-namespace:FsrpcDiagram.UI.Converter"
+    mc:Ignorable="d">
+
+    <Style TargetType="{x:Type FrameworkElement}" x:Key="common">
+        <!-- Validationエラー発生時にデフォルトで表示されるコントロール外周の赤枠表示を無効化-->
+        <Setter Property="Validation.ErrorTemplate">
+            <Setter.Value>
+                <ControlTemplate>
+                    <AdornedElementPlaceholder/>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <!-- エラー内容をツールチップで表示 -->
+        <Style.Triggers>
+            <Trigger Property="Validation.HasError" Value="True">
+                <Setter Property="ToolTip" 
+                  Value="{Binding RelativeSource={RelativeSource Self},
+                    Path=(Validation.Errors)[0].ErrorContent}"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style TargetType="TextBox" x:Key="textBaseStyle" BasedOn="{StaticResource common}">
+        <Style.Triggers>
+            <Trigger Property="Validation.HasError" Value="True">
+                <Setter Property="Background" Value="#FFF7AFAF"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style TargetType="TextBox" x:Key="textPathStyle" BasedOn="{StaticResource textBaseStyle}">
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="Width" Value="Auto"/>
+        <Setter Property="Margin" Value="0,0,0,0"/>
+        <Setter Property="MinWidth" Value="520"	/>
+    </Style>
+
+    <Style TargetType="TextBox" x:Key="readonlyStyle" BasedOn="{StaticResource common}">
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="OverridesDefaultStyle" Value="True" />
+        <Setter Property="KeyboardNavigation.TabNavigation" Value="None" />
+        <Setter Property="FocusVisualStyle"  Value="{x:Null}" />
+        <Setter Property="MinWidth"  Value="120" />
+        <Setter Property="MinHeight" Value="20" />
+        <Setter Property="AllowDrop"  Value="false" />
+        <Setter Property="IsReadOnly"  Value="true" />
+        <Setter Property="IsEnabled"  Value="false" />
+        <Setter Property="FontSize" Value="36"/>
+        <Setter Property="FontFamily" Value="Arial"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="TextAlignment" Value="Center"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type TextBoxBase}">
+                    <Border Name="Border" CornerRadius="2" Padding="2" BorderThickness="0" Background="{TemplateBinding Background}">
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="CommonStates">
+                                <VisualState x:Name="Normal" />
+                                <VisualState x:Name="Disabled">
+                                </VisualState>
+                                <VisualState x:Name="ReadOnly">
+                                </VisualState>
+                                <VisualState x:Name="MouseOver" />
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+                        <ScrollViewer Margin="0"
+                x:Name="PART_ContentHost" />
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="Button" x:Key="buttonBrowseStyle">
+        <Setter Property="Content" Value="..."/>
+        <Setter Property="Width" Value="30"/>
+        <Setter Property="HorizontalAlignment" Value="Right"/>
+        <Setter Property="Margin" Value="10,0,0,0"/>
+    </Style>
+    <Style TargetType="Button" x:Key="buttonCommon">
+        <Setter Property="Width" Value="100"/>
+        <Setter Property="Margin" Value="10,0,0,0" />
+    </Style>
+
+    <Style TargetType="Button" x:Key="buttonInGrid">
+        <Setter Property="VerticalAlignment" Value="Stretch"/>
+        <Setter Property="HorizontalAlignment" Value="Stretch"/>
+    </Style>
+
+    <Style TargetType="DataGrid" x:Key="dataGridStyle">
+        <Setter Property="AutoGenerateColumns" Value="False"/>
+        <Setter Property="CanUserAddRows" Value="False"/>
+        <Setter Property="CanUserDeleteRows" Value="False"/>
+        <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto"/>
+    </Style>
+
+    <Style TargetType="DataGrid" x:Key="dataGridMark" BasedOn="{StaticResource dataGridStyle}">
+        <Setter Property="RowHeight" Value="25"/>
+    </Style>
+
+    <Style TargetType="ComboBox" x:Key="comboCommon" BasedOn="{StaticResource common}">
+        <Setter Property="Height" Value="20"/>
+    </Style>
+
+    <!--プロジェクト設定-->
+    <Style TargetType="TextBox" x:Key="textNumericStyle" BasedOn="{StaticResource textBaseStyle}">
+        <Setter Property="Width" Value="100"/>
+        <Setter Property="Height" Value="20"/>
+        <Setter Property="HorizontalContentAlignment" Value="Right"/>
+    </Style>
+
+    <Style TargetType="TextBox" x:Key="textStringStyle" BasedOn="{StaticResource textBaseStyle}">
+        <Setter Property="Width" Value="100"/>
+        <Setter Property="Height" Value="20"/>
+        <Setter Property="HorizontalContentAlignment" Value="Left"/>
+    </Style>
+
+    <Style TargetType="ComboBox" x:Key="comboParamStyle" BasedOn="{StaticResource comboCommon}">
+        <Setter Property="Width" Value="100"/>
+        <Setter Property="Height" Value="20"/>
+    </Style>
+
+    <!--設定-->
+    <Style TargetType="TextBox" x:Key="textStringSettingStyle" BasedOn="{StaticResource textBaseStyle}">
+        <Setter Property="Width" Value="300"/>
+        <Setter Property="Height" Value="20"/>
+        <Setter Property="HorizontalContentAlignment" Value="Left"/>
+    </Style>
+
+    <Style TargetType="ComboBox" x:Key="comboSettingStyle">
+        <Setter Property="Width" Value="300"/>
+        <Setter Property="Height" Value="23"/>
+        <Setter Property="HorizontalContentAlignment" Value="Left"/>
+    </Style>
+
+    <!--デジタルチェック-->
+    <Style TargetType="TextBox" x:Key="textStringDegitalCheckStyle" BasedOn="{StaticResource textBaseStyle}">
+        <Setter Property="Width" Value="390"/>
+        <Setter Property="Height" Value="20"/>
+        <Setter Property="HorizontalContentAlignment" Value="Left"/>
+    </Style>
+
+    <!--Style TargetType="ToggleButton" x:Key="toggleButtonStyle">
+		<Setter Property="BorderBrush" Value="Transparent"/>
+		<Setter Property="Background" Value="Transparent"/>
+		<Setter Property="Width" Value="80"/>
+		<Setter Property="Height" Value="20"/>
+		<Setter Property="Margin" Value="2,2"/>
+	</-->
+
+    <!--Style TargetType="StackPanel" x:Key="stackInButtonStyle">
+		<Setter Property="Orientation" Value="Horizontal"/>
+		<Setter Property="Width" Value="80"/>
+		<Setter Property="Height" Value="20"/>
+		<Setter Property="Margin" Value="0,0"/>
+	</-->
+
+    <Style TargetType="StackPanel" x:Key="stackParameter">
+        <Setter Property="Orientation" Value="Horizontal"/>
+        <Setter Property="Margin" Value="1,1"/>
+    </Style>
+
+    <Style TargetType="Label" x:Key="labelParameter">
+        <Setter Property="Width" Value="230"/>
+        <Setter Property="HorizontalContentAlignment" Value="Right"/>
+
+    </Style>
+
+    <Style TargetType="TextBlock" x:Key="textInButtonStyle">
+        <Setter Property="HorizontalAlignment" Value="Stretch"/>
+        <Setter Property="TextAlignment" Value="Center"/>
+    </Style>
+
+    <Style TargetType="TextBlock" x:Key="textBlockNumInGridStyle">
+        <Setter Property="TextAlignment" Value="Right"/>
+    </Style>
+
+    <Style TargetType="TextBox" x:Key="textNumericInGridStyle" BasedOn="{StaticResource textBaseStyle}">
+        <Setter Property="TextAlignment" Value="Right"/>
+    </Style>
+
+    <Style TargetType="TextBox" x:Key="textStringInGridStyle" BasedOn="{StaticResource textStringStyle}">
+    </Style>
+
+    <Style TargetType="RadioButton" x:Key="radioStyle">
+        <Setter Property="Height" Value="20"/>
+        <Setter Property="Margin" Value="0,0,0,0"/>
+        <Setter Property="VerticalAlignment" Value="Bottom"/>
+    </Style>
+
+    <Style TargetType="Border" x:Key="DataGridHeader">
+        <Setter Property="BorderBrush" Value="Black"/>
+        <Setter Property="BorderThickness" Value="0,1,0,0"/>
+        <Setter Property="HorizontalAlignment" Value="Stretch"/>
+        <Setter Property="Height" Value="Auto"/>
+        <Setter Property="VerticalAlignment" Value="Top"/>
+    </Style>
+
+    <col:ArrayList x:Key="JointTypeList">
+        <!--col:DictionaryEntry Key="{x:Static prop:Resources.NAME_JOINTTYPE_SUPERUX}" Value="0"/-->
+        <col:DictionaryEntry Key="{x:Static prop:Resources.NAME_JOINTTYPE_SUPERUXSA}" Value="1"/>
+        <col:DictionaryEntry Key="{x:Static prop:Resources.NAME_JOINTTYPE_NXTWO}" Value="2"/>
+    </col:ArrayList>
+
+    <col:ArrayList x:Key="SupplementRebarDiameterList">
+        <col:DictionaryEntry Key="10" Value="10"/>
+        <col:DictionaryEntry Key="13" Value="13"/>
+        <col:DictionaryEntry Key="16" Value="16"/>
+    </col:ArrayList>
+
+    <col:ArrayList x:Key="BoolTypeList">
+        <col:DictionaryEntry Key="{x:Static prop:Resources.STR_YES}" Value="True"/>
+        <col:DictionaryEntry Key="{x:Static prop:Resources.STR_NO}" Value="False"/>
+    </col:ArrayList>
+
+    <converter:BoolToEnumConverter x:Key="Enum" />
+    <converter:InverseBooleanConverter x:Key="Inverse"/>
+</ResourceDictionary>

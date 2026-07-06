@@ -1,0 +1,11 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RevitAddIns>
+  <AddIn Type="Application">
+    <Name>Application FsrpcDiagram</Name>
+    <Assembly>FsrpcDiagram\FsrpcDiagram.dll</Assembly>
+    <FullClassName>FsrpcDiagram.App</FullClassName>
+    <ClientId>deccecf2-7614-40c8-87df-e100447a1ffe</ClientId>
+    <VendorId>TechnoMaterial</VendorId>
+    <VendorDescription>Techno Material</VendorDescription>
+  </AddIn>
+</RevitAddIns>

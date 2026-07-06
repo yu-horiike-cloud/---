@@ -1,0 +1,715 @@
+﻿<Window x:Class="FsrpcDiagram.UI.ProjectSettingDlg"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+        xmlns:local="clr-namespace:FsrpcDiagram.UI"
+        xmlns:validation="clr-namespace:FsrpcDiagram.UI.Validation"
+        xmlns:sorce="clr-namespace:FsrpcDiagram.UI.SourceProvider"
+        mc:Ignorable="d" 
+        xmlns:vm="clr-namespace:FsrpcDiagram.UI.ViewModel"
+        d:DesignHeight="700" d:DesignWidth="1100" Title="プロジェクト設定" Height="700" Width="1100"
+        Loaded="Window_Loaded"
+        Validation.Error="Window_Error">
+    <Window.DataContext>
+        <vm:ProjectSettingModel/>
+    </Window.DataContext>
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Assets/StyleDictionary.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Window.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid Grid.Row="0" Margin="10,10,10,0">
+            <TabControl>
+                <TabItem Header="プロジェクト単位で設定">
+
+                    <StackPanel Orientation="Vertical">
+                        <GroupBox Header="コーナーガード">
+                            <StackPanel Orientation="Vertical">
+                                <StackPanel Style="{StaticResource stackParameter}">
+                                    <Label Content="面取り" Style="{StaticResource labelParameter}"/>
+                                    <ComboBox  Style="{StaticResource comboParamStyle}"
+                                        ItemsSource="{StaticResource BoolTypeList}"
+                                        DisplayMemberPath="Key"
+                                        SelectedValuePath="Value"
+                                        SelectedValue="{Binding Path=CommonSetting.Chamfering, UpdateSourceTrigger=PropertyChanged}"/>
+                                </StackPanel>
+
+                                <StackPanel Style="{StaticResource stackParameter}">
+                                    <Label Content="コーナーガード-コンクリート下端" Style="{StaticResource labelParameter}"/>
+                                    <TextBox 
+                                        Name="textCornerGuardBottom" 
+                                        Style="{StaticResource textNumericStyle}"
+                                        Validation.Error="Window_Error">
+                                        <TextBox.Text>
+                                            <Binding 
+                                                Path="CommonSetting.CornerGuardBottom" 
+                                                UpdateSourceTrigger="PropertyChanged" 
+                                                ValidatesOnDataErrors="True"
+                                                ValidatesOnNotifyDataErrors="True"
+                                                NotifyOnValidationError="True">
+                                                <Binding.ValidationRules>
+                                                    <validation:DoubleBiggerThanOrEqualZeroValidationRule ValidationStep="RawProposedValue"/>
+                                                </Binding.ValidationRules>
+                                            </Binding>
+                                        </TextBox.Text>
+                                    </TextBox>
+                                    <Label Content="mm" />
+                                </StackPanel>
+                            </StackPanel>
+                        </GroupBox>
+                        <GroupBox Header="配筋関連">
+                            <StackPanel Orientation="Vertical">
+                                <StackPanel Style="{StaticResource stackParameter}">
+                                    <Label Content="帯筋：PC上端かぶり厚" Style="{StaticResource labelParameter}"/>
+                                    <TextBox 
+                                        Name="textHoopTopCoverWidth" 
+                                        Style="{StaticResource textNumericStyle}"
+                                        Validation.Error="Window_Error">
+                                        <TextBox.Text>
+                                            <Binding 
+                                                Path="CommonSetting.HoopTopCoverWidth" 
+                                                UpdateSourceTrigger="PropertyChanged" 
+                                                ValidatesOnDataErrors="True"
+                                                ValidatesOnNotifyDataErrors="True"
+                                                NotifyOnValidationError="True">
+                                                <Binding.ValidationRules>
+                                                    <validation:DoubleBiggerThanOrEqualZeroValidationRule ValidationStep="RawProposedValue"/>
+                                                </Binding.ValidationRules>
+                                            </Binding>
+                                        </TextBox.Text>
+                                    </TextBox>
+                                    <Label Content="mm" />
+                                </StackPanel>
+                                <!--StackPanel Style="{StaticResource stackParameter}">
+                                    <Label Content="帯筋：継手上端からの離隔" Style="{StaticResource labelParameter}"/>
+                                    <TextBox 
+                                Name="textHoopJointTopSeparation"
+                                Style="{StaticResource textNumericStyle}"
+                                Validation.Error="Window_Error">
+                                        <TextBox.Text>
+                                            <Binding 
+                                        Path="CommonSetting.HoopJointTopSeparation" 
+                                        UpdateSourceTrigger="PropertyChanged"
+                                        ValidatesOnDataErrors="True"
+                                        ValidatesOnNotifyDataErrors="True"
+                                        NotifyOnValidationError="True">
+                                                <Binding.ValidationRules>
+                                                    <validation:DoubleBiggerThanOrEqualZeroValidationRule ValidationStep="RawProposedValue"/>
+                                                </Binding.ValidationRules>
+                                            </Binding>
+                                        </TextBox.Text>
+                                    </TextBox>
+                                    <Label Content="mm" />
+                                </StackPanel-->
+                                <StackPanel Style="{StaticResource stackParameter}">
+                                    <Label Content="帯筋：継手部_外曲げR" Style="{StaticResource labelParameter}"/>
+                                    <TextBox 
+                                        Name="textHoopJointOuterRadius"
+                                        Style="{StaticResource textNumericStyle}"
+                                        Validation.Error="Window_Error">
+                                        <TextBox.Text>
+                                            <Binding 
+                                                Path="CommonSetting.HoopJointOuterRadius" 
+                                                UpdateSourceTrigger="PropertyChanged"
+                                                ValidatesOnDataErrors="True"
+                                                ValidatesOnNotifyDataErrors="True"
+                                                NotifyOnValidationError="True">
+                                                <Binding.ValidationRules>
+                                                    <validation:IntBiggerThanZeroValidationRule ValidationStep="RawProposedValue"/>
+                                                </Binding.ValidationRules>
+                                            </Binding>
+                                        </TextBox.Text>
+                                    </TextBox>
+                                </StackPanel>
+                                <StackPanel Style="{StaticResource stackParameter}">
+                                    <Label Content="帯筋：継手部_中曲げR" Style="{StaticResource labelParameter}"/>
+                                    <TextBox 
+                                        Name="textHoopJointInnerRadius"
+                                        Style="{StaticResource textNumericStyle}" 
+                                        Validation.Error="Window_Error">
+                                        <TextBox.Text>
+                                            <Binding 
+                                                Path="CommonSetting.HoopJointInnerRadius" 
+                                                UpdateSourceTrigger="PropertyChanged"
+                                                ValidatesOnDataErrors="True"
+                                                ValidatesOnNotifyDataErrors="True"
+                                                NotifyOnValidationError="True">
+                                                <Binding.ValidationRules>
+                                                    <validation:IntBiggerThanZeroValidationRule ValidationStep="RawProposedValue"/>
+                                                </Binding.ValidationRules>
+                                            </Binding>
+                                        </TextBox.Text>
+                                    </TextBox>
+                                </StackPanel>
+                                <StackPanel Style="{StaticResource stackParameter}">
+                                    <Label Content="帯筋：継手部_中子フック余長" Style="{StaticResource labelParameter}"/>
+                                    <TextBox 
+                                        Name="textHoopJointHookExtraLength"
+                                        Style="{StaticResource textNumericStyle}" 
+                                        Validation.Error="Window_Error">
+                                        <TextBox.Text>
+                                            <Binding 
+                                                Path="CommonSetting.HoopJointHookExtraLength" 
+                                                UpdateSourceTrigger="PropertyChanged"
+                                                ValidatesOnDataErrors="True"
+                                                ValidatesOnNotifyDataErrors="True"
+                                                NotifyOnValidationError="True">
+                                                <Binding.ValidationRules>
+                                                    <validation:IntBiggerThanZeroValidationRule ValidationStep="RawProposedValue"/>
+                                                </Binding.ValidationRules>
+                                            </Binding>
+                                        </TextBox.Text>
+                                    </TextBox>
+                                </StackPanel>
+                                <StackPanel Style="{StaticResource stackParameter}">
+                                    <Label Content="帯筋：（高強度）継手部_中子フック余長" Style="{StaticResource labelParameter}"/>
+                                    <TextBox 
+                                        Name="textHighStrengthHoopJointHookExtraLength"
+                                        Style="{StaticResource textNumericStyle}" 
+                                        Validation.Error="Window_Error">
+                                        <TextBox.Text>
+                                            <Binding 
+                                                Path="CommonSetting.HighStrengthHoopJointHookExtraLength" 
+                                                UpdateSourceTrigger="PropertyChanged"
+                                                ValidatesOnDataErrors="True"
+                                                ValidatesOnNotifyDataErrors="True"
+                                                NotifyOnValidationError="True">
+                                                <Binding.ValidationRules>
+                                                    <validation:IntBiggerThanZeroValidationRule ValidationStep="RawProposedValue"/>
+                                                </Binding.ValidationRules>
+                                            </Binding>
+                                        </TextBox.Text>
+                                    </TextBox>
+                                    <Label Content="※高強度＝HOOPの鉄筋径表記が「S」である" Foreground="Red" />
+                                </StackPanel>
+                                <!--StackPanel Style="{StaticResource stackParameter}">
+                                    <Label Content="帯筋：最下部～2枚目の距離" Style="{StaticResource labelParameter}"/>
+                                    <TextBox 
+                                        Name="textHoopBottomToSecondLength"
+                                        Style="{StaticResource textNumericStyle}" 
+                                        Validation.Error="Window_Error">
+                                        <TextBox.Text>
+                                            <Binding 
+                                                Path="CommonSetting.HoopBottomToSecondLength" 
+                                                UpdateSourceTrigger="PropertyChanged"
+                                                ValidatesOnDataErrors="True"
+                                                ValidatesOnNotifyDataErrors="True"
+                                                NotifyOnValidationError="True">
+                                                <Binding.ValidationRules>
+                                                    <validation:DoubleBiggerThanOrEqualZeroValidationRule ValidationStep="RawProposedValue"/>
+                                                </Binding.ValidationRules>
+                                            </Binding>
+                                        </TextBox.Text>
+                                    </TextBox>
+                                    <Label Content="mm" />
+                                </StackPanel-->
+                                <StackPanel Style="{StaticResource stackParameter}">
+                                    <Label Content="帯筋：最下部_せん断補強筋W本数" Style="{StaticResource labelParameter}"/>
+                                    <TextBox 
+                                        Name="textHoopBottomShearRebarW"
+                                        Style="{StaticResource textNumericStyle}" 
+                                        Validation.Error="Window_Error">
+                                        <TextBox.Text>
+                                            <Binding 
+                                                Path="CommonSetting.HoopBottomShearRebarW" 
+                                                UpdateSourceTrigger="PropertyChanged"
+                                                ValidatesOnDataErrors="True"
+                                                ValidatesOnNotifyDataErrors="True"
+                                                NotifyOnValidationError="True">
+                                                <Binding.ValidationRules>
+                                                    <validation:IntBiggerThanOrEqualZeroValidationRule ValidationStep="RawProposedValue"/>
+                                                </Binding.ValidationRules>
+                                            </Binding>
+                                        </TextBox.Text>
+                                    </TextBox>
+                                </StackPanel>
+                                <StackPanel Style="{StaticResource stackParameter}">
+                                    <Label Content="帯筋：最下部_せん断補強筋D本数" Style="{StaticResource labelParameter}"/>
+                                    <TextBox 
+                                        Name="textHoopBottomShearRebarD"
+                                        Style="{StaticResource textNumericStyle}"
+                                        Validation.Error="Window_Error">
+                                        <TextBox.Text>
+                                            <Binding 
+                                                Path="CommonSetting.HoopBottomShearRebarD" 
+                                                UpdateSourceTrigger="PropertyChanged"
+                                                ValidatesOnDataErrors="True"
+                                                ValidatesOnNotifyDataErrors="True"
+                                                NotifyOnValidationError="True">
+                                                <Binding.ValidationRules>
+                                                    <validation:IntBiggerThanOrEqualZeroValidationRule ValidationStep="RawProposedValue"/>
+                                                </Binding.ValidationRules>
+                                            </Binding>
+                                        </TextBox.Text>
+                                    </TextBox>
+                                </StackPanel>
+                                <!--StackPanel Style="{StaticResource stackParameter}">
+                                    <Label Content="帯筋：PC下端かぶり厚" Style="{StaticResource labelParameter}"/>
+                                    <TextBox 
+                                        Name="textHoopBottomCoverWidth"
+                                        Style="{StaticResource textNumericStyle}" 
+                                        Validation.Error="Window_Error">
+                                        <TextBox.Text>
+                                            <Binding 
+                                                Path="CommonSetting.HoopBottomCoverWidth" 
+                                                UpdateSourceTrigger="PropertyChanged"
+                                                ValidatesOnDataErrors="True"
+                                                ValidatesOnNotifyDataErrors="True"
+                                                NotifyOnValidationError="True">
+                                                <Binding.ValidationRules>
+                                                    <validation:DoubleBiggerThanOrEqualZeroValidationRule ValidationStep="RawProposedValue"/>
+                                                </Binding.ValidationRules>
+                                            </Binding>
+                                        </TextBox.Text>
+                                    </TextBox>
+                                    <Label Content="mm" />
+                                </StackPanel-->
+                                <StackPanel Style="{StaticResource stackParameter}">
+                                    <Label Content="帯筋：形状" Style="{StaticResource labelParameter}"/>
+                                    <ComboBox  Style="{StaticResource comboParamStyle}"
+                                        ItemsSource="{Binding Source, Source={sorce:HoopShapeEnumSourceProvider}}"
+                                        DisplayMemberPath="Name"
+                                        SelectedValuePath="Code"
+                                        SelectedValue="{Binding Path=CommonSetting.HoopShapeType, UpdateSourceTrigger=PropertyChanged}"/>
+                                </StackPanel>
+                                <StackPanel Style="{StaticResource stackParameter}">
+                                    <Label Content="定着板：呼び名" Style="{StaticResource labelParameter}"/>
+                                    <TextBox 
+                                        Name="textFixedPlateName"
+                                        Style="{StaticResource textStringStyle}"
+                                        Validation.Error="Window_Error">
+                                        <TextBox.Text>
+                                            <Binding 
+                                                Path="CommonSetting.FixedPlateName" 
+                                                UpdateSourceTrigger="PropertyChanged"
+                                                ValidatesOnDataErrors="True"
+                                                ValidatesOnNotifyDataErrors="True"
+                                                NotifyOnValidationError="True">
+                                                <Binding.ValidationRules>
+                                                    <validation:StringValidationRule ValidationStep="RawProposedValue"/>
+                                                </Binding.ValidationRules>
+                                            </Binding>
+                                        </TextBox.Text>
+                                    </TextBox>
+                                </StackPanel>
+                            </StackPanel>
+                        </GroupBox>
+                        <GroupBox Header="フカシ一括設定">
+                            <StackPanel Orientation="Vertical">
+                                <StackPanel Style="{StaticResource stackParameter}">
+                                    <Label Content="フカシ値" Style="{StaticResource labelParameter}"/>
+                                    <TextBox 
+                                        Name="textFukashi" 
+                                        Style="{StaticResource textNumericStyle}"
+                                        Validation.Error="Window_Error">
+                                        <TextBox.Text>
+                                            <Binding 
+                                                Path="CommonSetting.FukashiSize" 
+                                                UpdateSourceTrigger="PropertyChanged" 
+                                                ValidatesOnDataErrors="True"
+                                                ValidatesOnNotifyDataErrors="True"
+                                                NotifyOnValidationError="True">
+                                                <Binding.ValidationRules>
+                                                    <validation:DoubleBiggerThanOrEqualZeroValidationRule ValidationStep="RawProposedValue"/>
+                                                </Binding.ValidationRules>
+                                            </Binding>
+                                        </TextBox.Text>
+                                    </TextBox>
+                                    <Label Content="mm" />
+                                    <StackPanel VerticalAlignment="Center">
+                                        <Button Name="btnApplyFukashi" Content="フカシ適用" Style="{StaticResource buttonCommon}" Click="BtnApplyFukashi_Click" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </StackPanel>
+                        </GroupBox>
+                    </StackPanel>
+                </TabItem>
+                <TabItem Header="符号単位で設定" Height="22" VerticalAlignment="Top">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <StackPanel Grid.Row="0" Orientation="Vertical" >
+                            <Button Name="btnExcel" HorizontalAlignment="Right" Content="Excel取り込み" Style="{StaticResource buttonCommon}" Click="BtnExcel_Click">
+                            </Button>
+                        </StackPanel>
+                        <TabControl Grid.Row="1">
+                            <TabItem Header="PC柱">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="*"/>
+                                    </Grid.RowDefinitions>
+                                    <DataGrid 
+                                        Grid.Row="0" 
+                                        Name="gridMarkPC" 
+                                        ItemsSource="{Binding Path=MarkSettingList}" 
+                                        Style="{StaticResource dataGridMark}" >
+                                        <DataGrid.Columns>
+                                            <DataGridTemplateColumn Header="符号" Width="*">
+                                                <DataGridTemplateColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <TextBlock Text="{Binding Path=Mark, UpdateSourceTrigger=PropertyChanged}" IsEnabled="False" Background="LightGray"/>
+                                                    </DataTemplate>
+                                                </DataGridTemplateColumn.CellTemplate>
+                                            </DataGridTemplateColumn>
+
+                                            <DataGridTemplateColumn Header="上部チェッカープレート設置" Width="4*">
+                                                <DataGridTemplateColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <CheckBox IsChecked="{Binding Path=TopCheckerPlate, UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Center"/>
+                                                    </DataTemplate>
+                                                </DataGridTemplateColumn.CellTemplate>
+                                            </DataGridTemplateColumn>
+                                            <!--DataGridTemplateColumn Header="上部シアコッター幅(mm)" Width="4*">
+                                                <DataGridTemplateColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <TextBox 
+                                                            Style="{StaticResource textNumericInGridStyle}"
+                                                            Validation.Error="Window_Error">
+                                                            <TextBox.Text>
+                                                                <Binding 
+                                                                        Path="TopSheaCotterWidth" 
+                                                                        UpdateSourceTrigger="PropertyChanged"
+                                                                        ValidatesOnDataErrors="True"
+                                                                        ValidatesOnNotifyDataErrors="True"
+                                                                        NotifyOnValidationError="True">
+                                                                    <Binding.ValidationRules>
+                                                                        <validation:DoubleBiggerThanZeroValidationRule ValidationStep="RawProposedValue"/>
+                                                                    </Binding.ValidationRules>
+                                                                </Binding>
+                                                            </TextBox.Text>
+                                                        </TextBox>
+                                                    </DataTemplate>
+                                                </DataGridTemplateColumn.CellTemplate>
+                                            </-->
+                                            <DataGridTemplateColumn Header="上部シアコッターテーパ幅(mm)" Width="4*">
+                                                <DataGridTemplateColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <TextBox 
+                                                            Style="{StaticResource textNumericInGridStyle}"
+                                                            Validation.Error="Window_Error">
+                                                            <TextBox.Text>
+                                                                <Binding 
+                                                                    Path="TopSheaCotterTaper" 
+                                                                    UpdateSourceTrigger="PropertyChanged"
+                                                                    ValidatesOnDataErrors="True"
+                                                                    ValidatesOnNotifyDataErrors="True"
+                                                                    NotifyOnValidationError="True">
+                                                                    <Binding.ValidationRules>
+                                                                        <validation:DoubleBiggerThanZeroValidationRule ValidationStep="RawProposedValue"/>
+                                                                    </Binding.ValidationRules>
+                                                                </Binding>
+                                                            </TextBox.Text>
+                                                        </TextBox>
+                                                    </DataTemplate>
+                                                </DataGridTemplateColumn.CellTemplate>
+                                            </DataGridTemplateColumn>
+                                            <DataGridTemplateColumn Header="上部シアコッター高さ(mm)" Width="4*">
+                                                <DataGridTemplateColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <TextBox 
+                                                            Style="{StaticResource textNumericInGridStyle}"
+                                                            Validation.Error="Window_Error">
+                                                            <TextBox.Text>
+                                                                <Binding 
+                                                                    Path="TopSheaCotterHeight" 
+                                                                    UpdateSourceTrigger="PropertyChanged"
+                                                                    ValidatesOnDataErrors="True"
+                                                                    ValidatesOnNotifyDataErrors="True"
+                                                                    NotifyOnValidationError="True">
+                                                                    <Binding.ValidationRules>
+                                                                        <validation:DoubleBiggerThanZeroValidationRule ValidationStep="RawProposedValue"/>
+                                                                    </Binding.ValidationRules>
+                                                                </Binding>
+                                                            </TextBox.Text>
+                                                        </TextBox>
+                                                    </DataTemplate>
+                                                </DataGridTemplateColumn.CellTemplate>
+                                            </DataGridTemplateColumn>
+                                            <!--DataGridTemplateColumn Header="下部シアコッター幅(mm)" Width="4*">
+                                                <DataGridTemplateColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <TextBox 
+                                                            Style="{StaticResource textNumericInGridStyle}"
+                                                            Validation.Error="Window_Error">
+                                                            <TextBox.Text>
+                                                                <Binding 
+                                                                    Path="BottomSheaCotterWidth" 
+                                                                    UpdateSourceTrigger="PropertyChanged"
+                                                                    ValidatesOnDataErrors="True"
+                                                                    ValidatesOnNotifyDataErrors="True"
+                                                                    NotifyOnValidationError="True">
+                                                                    <Binding.ValidationRules>
+                                                                        <validation:DoubleBiggerThanZeroValidationRule ValidationStep="RawProposedValue"/>
+                                                                    </Binding.ValidationRules>
+                                                                </Binding>
+                                                            </TextBox.Text>
+                                                        </TextBox>
+                                                    </DataTemplate>
+                                                </DataGridTemplateColumn.CellTemplate>
+                                            </>
+                                            <DataGridTemplateColumn Header="下部シアコッターテーパ幅(mm)" Width="4*">
+                                                <DataGridTemplateColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <TextBox 
+                                                            Style="{StaticResource textNumericInGridStyle}"
+                                                            Validation.Error="Window_Error">
+                                                            <TextBox.Text>
+                                                                <Binding 
+                                                                    Path="BottomSheaCotterTaper" 
+                                                                    UpdateSourceTrigger="PropertyChanged"
+                                                                    ValidatesOnDataErrors="True"
+                                                                    ValidatesOnNotifyDataErrors="True"
+                                                                    NotifyOnValidationError="True">
+                                                                    <Binding.ValidationRules>
+                                                                        <validation:DoubleBiggerThanZeroValidationRule ValidationStep="RawProposedValue"/>
+                                                                    </Binding.ValidationRules>
+                                                                </Binding>
+                                                            </TextBox.Text>
+                                                        </TextBox>
+                                                    </DataTemplate>
+                                                </DataGridTemplateColumn.CellTemplate>
+                                            </DataGridTemplateColumn>
+                                            <DataGridTemplateColumn Header="下部シアコッター深さ(mm)" Width="4*">
+                                                <DataGridTemplateColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <TextBox 
+                                                            Style="{StaticResource textNumericInGridStyle}"
+                                                            Validation.Error="Window_Error">
+                                                            <TextBox.Text>
+                                                                <Binding 
+                                                                    Path="BottomSheaCotterHeight" 
+                                                                    UpdateSourceTrigger="PropertyChanged"
+                                                                    ValidatesOnDataErrors="True"
+                                                                    ValidatesOnNotifyDataErrors="True"
+                                                                    NotifyOnValidationError="True">
+                                                                    <Binding.ValidationRules>
+                                                                        <validation:DoubleBiggerThanZeroValidationRule ValidationStep="RawProposedValue"/>
+                                                                    </Binding.ValidationRules>
+                                                                </Binding>
+                                                            </TextBox.Text>
+                                                        </TextBox>
+                                                    </DataTemplate>
+                                                </DataGridTemplateColumn.CellTemplate>
+                                            </DataGridTemplateColumn!-->
+                                            <DataGridTemplateColumn Header="飲み込み長(mm)" Width="4*">
+                                                <DataGridTemplateColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <TextBox 
+                                                            Style="{StaticResource textNumericInGridStyle}"
+                                                            Validation.Error="Window_Error">
+                                                            <TextBox.Text>
+                                                                <Binding 
+                                                                    Path="SwallowLength" 
+                                                                    UpdateSourceTrigger="PropertyChanged"
+                                                                    ValidatesOnDataErrors="True"
+                                                                    ValidatesOnNotifyDataErrors="True"
+                                                                    NotifyOnValidationError="True">
+                                                                    <Binding.ValidationRules>
+                                                                        <validation:DoubleBiggerThanZeroValidationRule ValidationStep="RawProposedValue"/>
+                                                                    </Binding.ValidationRules>
+                                                                </Binding>
+                                                            </TextBox.Text>
+                                                        </TextBox>
+                                                    </DataTemplate>
+                                                </DataGridTemplateColumn.CellTemplate>
+                                            </DataGridTemplateColumn>
+                                        </DataGrid.Columns>
+                                    </DataGrid>
+                                </Grid>
+                            </TabItem>
+                            <TabItem Header="継手">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="*"/>
+                                    </Grid.RowDefinitions>
+                                    <DataGrid 
+                                        Grid.Row="0" 
+                                        Name="gridMarkJoint" 
+                                        ItemsSource="{Binding Path=MarkSettingList}" 
+                                        Style="{StaticResource dataGridMark}">
+                                        <DataGrid.Columns>
+                                            <DataGridTemplateColumn Header="符号">
+                                                <DataGridTemplateColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <TextBlock Text="{Binding Path=Mark, UpdateSourceTrigger=PropertyChanged}" IsEnabled="False" Background="LightGray"/>
+                                                    </DataTemplate>
+                                                </DataGridTemplateColumn.CellTemplate>
+                                            </DataGridTemplateColumn>
+                                            <DataGridTemplateColumn Header="タイプ">
+                                                <DataGridTemplateColumn.CellEditingTemplate>
+                                                    <DataTemplate>
+                                                        <ComboBox 
+                                                            ItemsSource="{StaticResource JointTypeList}"
+                                                            DisplayMemberPath="Key" 
+								                            SelectedValuePath="Value"
+                                                            SelectedValue="{Binding Path=JointType, UpdateSourceTrigger=PropertyChanged}"/>
+                                                    </DataTemplate>
+                                                </DataGridTemplateColumn.CellEditingTemplate>
+                                                <DataGridTemplateColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <TextBlock Text="{Binding Path=JointTypeName, UpdateSourceTrigger=PropertyChanged}"/>
+                                                    </DataTemplate>
+                                                </DataGridTemplateColumn.CellTemplate>
+                                            </DataGridTemplateColumn>
+                                            <DataGridTemplateColumn Header="2-2塩ビ芯距離(mm)">
+                                                <DataGridTemplateColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <TextBox 
+                                                            Style="{StaticResource textNumericInGridStyle}"
+                                                            Validation.Error="Window_Error">
+                                                            <TextBox.Text>
+                                                                <Binding 
+                                                                        Path="CenterDistance" 
+                                                                        UpdateSourceTrigger="PropertyChanged"
+                                                                        ValidatesOnDataErrors="True"
+                                                                        ValidatesOnNotifyDataErrors="True"
+                                                                        NotifyOnValidationError="True">
+                                                                    <Binding.ValidationRules>
+                                                                        <validation:DoubleBiggerThanZeroValidationRule ValidationStep="RawProposedValue"/>
+                                                                    </Binding.ValidationRules>
+                                                                </Binding>
+                                                            </TextBox.Text>
+                                                        </TextBox>
+                                                    </DataTemplate>
+                                                </DataGridTemplateColumn.CellTemplate>
+                                            </DataGridTemplateColumn>
+                                        </DataGrid.Columns>
+                                    </DataGrid>
+                                </Grid>
+                            </TabItem>
+                            <TabItem Header="補助筋">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <!--<ColumnDefinition Width="3*"/>-->
+                                        <ColumnDefinition Width="10*"/>
+                                        <ColumnDefinition Width="202*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="*"/>
+                                    </Grid.RowDefinitions>
+                                    <DataGrid 
+                                        Grid.Row="0"
+                                        Name="gridMarkRebar" 
+                                        ItemsSource="{Binding Path=MarkSettingList}" 
+                                        Style="{StaticResource dataGridMark}" Grid.ColumnSpan="3">
+                                        <DataGrid.Columns>
+                                            <DataGridTemplateColumn Header="符号">
+                                                <DataGridTemplateColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <TextBlock Text="{Binding Path=Mark,  UpdateSourceTrigger=PropertyChanged}" IsEnabled="False" Background="LightGray"/>
+                                                    </DataTemplate>
+                                                </DataGridTemplateColumn.CellTemplate>
+                                            </DataGridTemplateColumn>
+                                            <!--<DataGridTemplateColumn Header="設置">
+                                                <DataGridTemplateColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <CheckBox IsChecked="{Binding Path=SupplementRebar, UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Center"/>
+                                                    </DataTemplate>
+                                                </DataGridTemplateColumn.CellTemplate>
+                                            </DataGridTemplateColumn>-->
+                                            <DataGridTemplateColumn Header="呼び径">
+                                                <DataGridTemplateColumn.CellEditingTemplate>
+                                                    <DataTemplate>
+                                                        <ComboBox 
+                                                            ItemsSource="{StaticResource SupplementRebarDiameterList}"
+                                                            DisplayMemberPath="Key" 
+								                            SelectedValuePath="Value"
+                                                            SelectedValue="{Binding Path=SupplementRebarDiameter, UpdateSourceTrigger=PropertyChanged}"/>
+                                                    </DataTemplate>
+                                                </DataGridTemplateColumn.CellEditingTemplate>
+                                                <DataGridTemplateColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <TextBlock Text="{Binding Path=SupplementRebarDiameter, UpdateSourceTrigger=PropertyChanged}"/>
+                                                    </DataTemplate>
+                                                </DataGridTemplateColumn.CellTemplate>
+
+                                                <!--DataGridTemplateColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <TextBox
+                                                            Style="{StaticResource textNumericInGridStyle}"
+                                                            Validation.Error="Window_Error">
+                                                            <TextBox.Text>
+                                                                <Binding 
+                                                                    Path="SupplementRebarDiameter" 
+                                                                    UpdateSourceTrigger="PropertyChanged"
+                                                                    ValidatesOnDataErrors="True"
+                                                                    ValidatesOnNotifyDataErrors="True"
+                                                                    NotifyOnValidationError="True">
+                                                                    <Binding.ValidationRules>
+                                                                        <validation:IntBiggerThanZeroValidationRule ValidationStep="RawProposedValue"/>
+                                                                    </Binding.ValidationRules>
+                                                                </Binding>
+                                                            </TextBox.Text>
+                                                        </TextBox>
+                                                    </DataTemplate>
+                                                </-->
+                                            </DataGridTemplateColumn>
+                                            <DataGridTemplateColumn Header="鉄筋種別">
+                                                <DataGridTemplateColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <TextBox 
+                                                            Style="{StaticResource textStringInGridStyle}"
+                                                            Validation.Error="Window_Error">
+                                                            <TextBox.Text>
+                                                                <Binding 
+                                                                        Path="SupplementRebarType" 
+                                                                        UpdateSourceTrigger="PropertyChanged"
+                                                                        ValidatesOnDataErrors="True"
+                                                                        ValidatesOnNotifyDataErrors="True"
+                                                                        NotifyOnValidationError="True">
+                                                                    <Binding.ValidationRules>
+                                                                        <validation:StringValidationRule ValidationStep="RawProposedValue"/>
+                                                                    </Binding.ValidationRules>
+                                                                </Binding>
+                                                            </TextBox.Text>
+                                                        </TextBox>
+                                                    </DataTemplate>
+                                                </DataGridTemplateColumn.CellTemplate>
+                                            </DataGridTemplateColumn>
+                                        </DataGrid.Columns>
+                                    </DataGrid>
+                                </Grid>
+                            </TabItem>
+                        </TabControl>
+                    </Grid>
+                </TabItem>
+                <TabItem Header="主筋間距離">
+                    <GroupBox Header="主筋間距離">
+                        <StackPanel Orientation="Vertical">
+                            <Grid Margin="10">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="*"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <!-- 条件リスト（StackPanelに動的に追加） -->
+                                <StackPanel x:Name="ConditionPanel" Grid.Row="0" Orientation="Vertical" Margin="0,5" VerticalAlignment="Top"/>
+
+                                <!-- ボタン -->
+                                <StackPanel Orientation="Horizontal" Grid.Row="1" HorizontalAlignment="Right" Margin="0,10,0,0">
+                                    <Button Content="適用" Width="80" Margin="5,0" Click="OkButton_Click"/>
+                                </StackPanel>
+                            </Grid>
+                        </StackPanel>
+                    </GroupBox>
+                </TabItem>
+            </TabControl>
+        </Grid>
+        <DockPanel Grid.Row="1" Margin="10,10,10,10" VerticalAlignment="Bottom">
+            <DockPanel HorizontalAlignment="Right">
+                <Button Name="btnOk" Content="OK" Style="{StaticResource buttonCommon}" Click="BtnOk_Click"/>
+                <Button Name="btnCancel" Content="キャンセル" Style="{StaticResource buttonCommon}" Click="BtnCancel_Click"/>
+            </DockPanel>
+        </DockPanel>
+    </Grid>
+</Window>

@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<FsrpcDiagramSetting>
+  <Keyplan>
+    <ZoomCoeff>2</ZoomCoeff>
+    <Dimension>1.5 ㎜</Dimension>
+  </Keyplan>
+  <Elevation>
+    <ColumnTag>タグ_構造柱_000:符号</ColumnTag>
+    <FramingTag>タグ_構造フレーム_000:符号</FramingTag>
+    <ViewLocation>700</ViewLocation>
+    <ViewDepth>1400</ViewDepth>
+    <ScaleType>0</ScaleType>
+    <Scale>600</Scale>
+    <Dimension>1.5 ㎜</Dimension>
+  </Elevation>
+  <Rebar>
+    <Scale>60</Scale>
+    <Dimension>1.5 ㎜</Dimension>
+  </Rebar>
+  <PcColumnPlan>
+    <PrintSetting>チェック図印刷_A1用紙_カラー</PrintSetting>
+  </PcColumnPlan>
+</FsrpcDiagramSetting>

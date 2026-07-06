@@ -1,0 +1,212 @@
+﻿<Window x:Class="FsrpcDiagram.UI.SettingDlg"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+        xmlns:local="clr-namespace:FsrpcDiagram.UI"
+        mc:Ignorable="d" 
+        xmlns:vm="clr-namespace:FsrpcDiagram.UI.ViewModel"
+        xmlns:validation="clr-namespace:FsrpcDiagram.UI.Validation"
+        d:DesignHeight="580" d:DesignWidth="800" Title="設定" Height="580" Width="800"
+        Loaded="Window_Loaded">
+    <Window.DataContext>
+        <vm:SettingModel/>
+    </Window.DataContext>
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Assets/StyleDictionary.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Window.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <TabControl Grid.Row="0">
+            <TabItem Header="図面設定">
+                <StackPanel Margin="10,10,10,0">
+                    <GroupBox Header="パラメータマッピング">
+                        <StackPanel Orientation="Vertical">
+                            <Label Content="本ツールが参照する構造柱と構造フレームのパラメータを変更することができます。" />
+                            <Button Name="btnParamMapping" Content="パラメータ編集" Style="{StaticResource buttonCommon}" HorizontalAlignment="Left" Click="btnParamMapping_Click" />
+                        </StackPanel>
+                    </GroupBox>
+                    <GroupBox Header="キープラン">
+                        <StackPanel Orientation="Vertical">
+                            <StackPanel Style="{StaticResource stackParameter}">
+                                <Label Content="寸法タイプ" Style="{StaticResource labelParameter}"/>
+                                <ComboBox Name="comboKeyDimension" Style="{StaticResource comboSettingStyle}" SelectedItem="{Binding Path=KeyViewSetting.ViewSetting.DimensionName}" DropDownClosed="Combo_DropDownClosed"/>
+                            </StackPanel>
+                            <StackPanel Style="{StaticResource stackParameter}">
+                                <Label Content="デフォルメ倍率" Style="{StaticResource labelParameter}"/>
+                                <TextBox 
+                            Name="textKeyZoom" 
+                            Style="{StaticResource textNumericStyle}" Validation.Error="Window_Error">
+                                    <TextBox.Text>
+                                        <Binding 
+                                    Path="KeyViewSetting.ZoomCoeff"
+                                    UpdateSourceTrigger="PropertyChanged" 
+                                    ValidatesOnDataErrors="True"
+                                    ValidatesOnNotifyDataErrors="True"
+                                    NotifyOnValidationError="True">
+                                            <Binding.ValidationRules>
+                                                <validation:DoubleBiggerThanZeroValidationRule ValidationStep="RawProposedValue"/>
+                                            </Binding.ValidationRules>
+                                        </Binding>
+                                    </TextBox.Text>
+                                </TextBox>
+                                <Label Content="倍"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </GroupBox>
+                    <GroupBox Header="軸組図">
+                        <StackPanel Orientation="Vertical">
+                            <StackPanel Style="{StaticResource stackParameter}">
+                                <Label Content="縮尺" Style="{StaticResource labelParameter}"/>
+                                <StackPanel Orientation="Horizontal">
+                                    <StackPanel Orientation="Vertical">
+                                        <RadioButton 
+                                            Style="{StaticResource radioStyle}"
+                                             Content="自動" 
+                                            IsChecked="{Binding Path=EleViewSetting.ScaleType, Converter={StaticResource Enum}, Mode=TwoWay, ConverterParameter=AUTO}"/>
+                                        <StackPanel Orientation="Horizontal">
+                                            <RadioButton 
+                                                Style="{StaticResource radioStyle}"
+                                                Content="ユーザ指定" 
+                                                Margin="0,0,3,0"                                    
+                                                IsChecked="{Binding Path=EleViewSetting.ScaleType, Converter={StaticResource Enum}, Mode=TwoWay, ConverterParameter=USER}"/>
+                                            <Label Content="1/"/>
+                                            <TextBox 
+                                        Style="{StaticResource textNumericStyle}"
+                                        IsEnabled="{Binding Path=EleViewSetting.ScaleType, Converter={StaticResource Enum}, ConverterParameter=USER}"
+                                        Validation.Error="Window_Error">
+                                                <TextBox.Text>
+                                                    <Binding
+                                                Path="EleViewSetting.Scale"
+                                                UpdateSourceTrigger="PropertyChanged" 
+                                                ValidatesOnDataErrors="True"
+                                                ValidatesOnNotifyDataErrors="True"
+                                                NotifyOnValidationError="True">
+                                                        <Binding.ValidationRules>
+                                                            <validation:IntBiggerThanZeroValidationRule ValidationStep="RawProposedValue"/>
+                                                        </Binding.ValidationRules>
+                                                    </Binding>
+                                                </TextBox.Text>
+                                            </TextBox>
+
+                                        </StackPanel>
+                                    </StackPanel>
+                                </StackPanel>
+                            </StackPanel>
+
+                            <StackPanel Style="{StaticResource stackParameter}">
+                                <Label Content="寸法タイプ" Style="{StaticResource labelParameter}"/>
+                                <ComboBox Name="comboEleDimension" Style="{StaticResource comboSettingStyle}" SelectedItem="{Binding Path=EleViewSetting.ViewSetting.DimensionName}" DropDownClosed="Combo_DropDownClosed"/>
+                            </StackPanel>
+
+
+                            <StackPanel Style="{StaticResource stackParameter}">
+                                <Label Content="柱符号タグ" Style="{StaticResource labelParameter}"/>
+                                <ComboBox Name="comboColumnTag" Style="{StaticResource comboSettingStyle}" SelectedItem="{Binding Path=EleViewSetting.ColumnMarkTag}" DropDownClosed="Combo_DropDownClosed"/>
+                            </StackPanel>
+
+                            <StackPanel Style="{StaticResource stackParameter}">
+                                <Label Content="構造フレーム符号タグ" Style="{StaticResource labelParameter}"/>
+                                <ComboBox Name="comboFramingTag" Style="{StaticResource comboSettingStyle}" SelectedItem="{Binding Path=EleViewSetting.FramingMarkTag}" DropDownClosed="Combo_DropDownClosed"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <StackPanel Style="{StaticResource stackParameter}">
+                                    <Label Content="断面位置(通芯からの距離)" Style="{StaticResource labelParameter}"/>
+                                    <TextBox 
+                                Name="textEleViewLoc" 
+                                Style="{StaticResource textNumericStyle}"
+                                Validation.Error="Window_Error">
+                                        <TextBox.Text>
+                                            <Binding
+                                        Path="EleViewSetting.ViewLocation"
+                                        UpdateSourceTrigger="PropertyChanged" 
+                                        ValidatesOnDataErrors="True"
+                                        ValidatesOnNotifyDataErrors="True"
+                                        NotifyOnValidationError="True">
+                                                <Binding.ValidationRules>
+                                                    <validation:DoubleBiggerThanOrEqualZeroValidationRule ValidationStep="RawProposedValue"/>
+                                                </Binding.ValidationRules>
+                                            </Binding>
+                                        </TextBox.Text>
+                                    </TextBox>
+                                    <Label Content="mm"/>
+                                </StackPanel>
+                                <StackPanel Style="{StaticResource stackParameter}">
+                                    <Label Content="ビューの奥行" Style="{StaticResource labelParameter}"/>
+                                    <TextBox 
+                                Name="textEleViewDepth" 
+                                Style="{StaticResource textNumericStyle}"
+                                Validation.Error="Window_Error">
+                                        <TextBox.Text>
+                                            <Binding
+                                        Path="EleViewSetting.ViewDepth"
+                                        UpdateSourceTrigger="PropertyChanged" 
+                                        ValidatesOnDataErrors="True"
+                                        ValidatesOnNotifyDataErrors="True"
+                                        NotifyOnValidationError="True">
+                                                <Binding.ValidationRules>
+                                                    <validation:DoubleBiggerThanZeroValidationRule ValidationStep="RawProposedValue"/>
+                                                </Binding.ValidationRules>
+                                            </Binding>
+                                        </TextBox.Text>
+                                    </TextBox>
+                                    <Label Content="mm"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </StackPanel>
+                    </GroupBox>
+                    <GroupBox Header="主筋計画図">
+                        <StackPanel Orientation="Vertical">
+                            <StackPanel Style="{StaticResource stackParameter}">
+                                <Label Content="縮尺" Style="{StaticResource labelParameter}"/>
+                                <Label Content="1/"/>
+                                <TextBox 
+                            Style="{StaticResource textNumericStyle}"
+                            Validation.Error="Window_Error">
+                                    <TextBox.Text>
+                                        <Binding
+                                    Path="RebarViewSetting.Scale"
+                                    UpdateSourceTrigger="PropertyChanged" 
+                                    ValidatesOnDataErrors="True"
+                                    ValidatesOnNotifyDataErrors="True"
+                                    NotifyOnValidationError="True">
+                                            <Binding.ValidationRules>
+                                                <validation:IntBiggerThanZeroValidationRule ValidationStep="RawProposedValue"/>
+                                            </Binding.ValidationRules>
+                                        </Binding>
+                                    </TextBox.Text>
+                                </TextBox>
+                            </StackPanel>
+
+                            <StackPanel Style="{StaticResource stackParameter}">
+                                <Label Content="寸法タイプ" Style="{StaticResource labelParameter}"/>
+                                <ComboBox Name="comboRebarDimension" Style="{StaticResource comboSettingStyle}" SelectedItem="{Binding Path=RebarViewSetting.ViewSetting.DimensionName}"  DropDownClosed="Combo_DropDownClosed"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </GroupBox>
+                    <GroupBox Header="PC柱部材図">
+                        <StackPanel Orientation="Vertical">
+                            <StackPanel Style="{StaticResource stackParameter}">
+                                <Label Content="印刷設定" Style="{StaticResource labelParameter}"/>
+                                <ComboBox Name="comboPrintSetting" Style="{StaticResource comboSettingStyle}" SelectedItem="{Binding Path=PrintSetting}" DropDownClosed="Combo_DropDownClosed"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </GroupBox>
+                </StackPanel>
+            </TabItem>
+        </TabControl>
+        <DockPanel Grid.Row="1" Margin="10,10,10,10" VerticalAlignment="Bottom">
+            <DockPanel HorizontalAlignment="Right">
+                <Button Name="btnOk" Content="OK" Style="{StaticResource buttonCommon}" Click="BtnOk_Click" />
+                <Button Name="btnCancel" Content="キャンセル" Style="{StaticResource buttonCommon}" Click="BtnCancel_Click"/>
+            </DockPanel>
+        </DockPanel>
+    </Grid>
+</Window>
